@@ -176,14 +176,31 @@
     const mult = amt[2] ? (/^b/i.test(amt[2]) ? 1e9 : /^k/i.test(amt[2]) ? 1e3 : 1e6) : 0;
     const amount = amt[1] ? +amt[1] * mult : 0;
     if (!m) return amount ? { name: "", amount } : null;
-    let n = m[1].trim();
+    let n = m[1].trim().replace(/^[^:]{0,40}:\s+/, "");
     const comma = n.split(/,\s+/);
-    if (comma.length > 1) n = /\b(startup|company|firm|maker|lab|platform)\b/i.test(comma[0]) && !/\b(startup|company)\s+[A-Z]/.test(comma[0]) ? comma[1] : comma[0];
-    n = n.replace(/^.*\b(startups?|company|firm|maker|developer|lab|platform|unicorn|provider|builder|spinout|spin-off|venture)\s+/i, "")
-      .replace(/^(the|a|an)\s+/i, "").replace(/'s?$/, "").replace(/\s+\(.*\)$/, "").trim();
-    const words = n.split(/\s+/);
+    const desc = /\b(startup|company|firm|maker|lab|platform)\b/i;
+    if (comma.length > 1) n = desc.test(comma[comma.length - 1]) ? comma[comma.length - 1] : desc.test(comma[0]) && !/\b(startup|company)\s+[A-Z]/.test(comma[0]) ? comma[1] : comma[0];
+    n = n.replace(/^.*\b(startups?|company|co\.|firm|maker|developer|lab|platform|unicorn|provider|builder|spinout|spin-off|venture)\s+/i, "")
+      .replace(/^[\w.]+-(founded|based|backed|born)\s+/i, "").replace(/^(insurtech|fintech|healthtech|edtech|proptech|legaltech|biotech|medtech|cybersecurity|cyber)\s+(?=\S)/i, "")
+      .replace(/^(the|a|an)\s+/i, "").replace(/^.*'s\s+/, "").replace(/'s?$/, "").replace(/\s+\(.*\)$/, "").trim();
+    // A name is a run of capitalized words: "AI detector Pangram" -> "Pangram"; "Just months old" -> nothing.
+    let words = n.split(/\s+/);
+    const lower = words.map((w, i) => (/^[a-z]/.test(w) && !/^(of|and|for|de|la|by)$/.test(w) ? i : -1)).filter((i) => i >= 0);
+    if (lower.length) { words = words.slice(lower[lower.length - 1] + 1); n = words.join(" "); }
     if (!n || words.length > 4 || !/^[A-Z0-9]/.test(n) || /^(ai|the|this|how|why|what|who|startup|exclusive|former|ex)$/i.test(n)) return amount ? { name: "", amount } : null;
     return { name: n, amount };
+  };
+  // Headlines that say "raises" but are not a company raising money: "raises questions", "raises its outlook",
+  // a price target, or an investment firm raising a fund.
+  SR.notFunding = function (title) {
+    const t = String(title || "");
+    return /\braise[sd]?\s+(?:its\s+|their\s+|the\s+|a\s+|new\s+|bigger\s+|global\s+|systemic\s+)?(questions?|concerns?|fears?|risks?|red flags?|guidance|outlook|forecasts?|revenue|sales|prices?|price target|rates?|stakes|alarm|eyebrows|doubts|bar|hopes|issues|awareness)\b/i.test(t) ||
+      /price target|\b(second|third|fourth|debut|new|first|inaugural|\$\s?[\d.]+\s?(?:m|mn|million|b|bn|billion))\s+(venture\s+|growth\s+|seed\s+)?fund\b|\bfund\s+(to back|for)\b|\bfor\s+(early|late|growth)[- ]stage\s+startups\b|\bto back\s+(early-stage\s+)?startups\b/i.test(t);
+  };
+  // The part of a news roundup headline ("A raises $5M | B launches | C raises $6M") that is about a raise or a sale.
+  SR.mainHeadline = function (title) {
+    const segs = String(title || "").split(/\s+\|\s+/);
+    return segs.find((x) => /\b(raises?|raised|lands|secures|closes|nabs|bags|acquires?|acquired|emerges|exits stealth|out of stealth)\b/i.test(x)) || segs[0];
   };
   // Name of the company an investor vehicle was set up for: "Roo Capital Comp AI Holdings, LLC" -> "Comp AI",
   // "HII Mercor-01" -> "Mercor", "acme a Series of XYZ Fund LLC" -> "acme". Returns "" when no company can be read.

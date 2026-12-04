@@ -27,7 +27,7 @@
 <!-- RADAR -->
 <section id="tab-radar" class="tab">
   <div class="intro">
-    <p>Every company here was picked up from live public data in the last few minutes. The score blends <b>usage</b> (installs, downloads, stars), <b>momentum</b>, <b>talent</b> (people from top labs), <b>research</b> and <b>validation</b>. The same company is matched across sources, so a startup that shows up in several kinds of evidence rises to the top. Open any row to see every data point, where it came from, and how the score was built.</p>
+    <p>Every company here was picked up from public data: most of it pulled live in the last few minutes, the rest from this morning's daily update. The score blends <b>usage</b> (installs, downloads, stars), <b>momentum</b>, <b>talent</b> (people from top labs), <b>research</b> and <b>validation</b>. The same company is matched across sources, so a startup that shows up in several kinds of evidence rises to the top. Open any row to see every data point, where it came from, and how the score was built.</p>
   </div>
   <div id="highlights" class="highlights"></div>
   <div class="filters card">
@@ -50,7 +50,7 @@
 <!-- SOURCES -->
 <section id="tab-sources" class="tab">
   <h1>Sources</h1>
-  <p class="lead">Each source is a free public API that this page asks directly, every time it loads. Nothing is copied by hand except the People list, which links every entry to its article. If a source is down or blocks browser requests, the page says so and falls back to the last daily snapshot when one exists.</p>
+  <p class="lead">The radar reads 15 free public sources. This page asks eleven of them directly every time it loads. The other four run in the daily update, because they don't allow browser requests, and show that day's snapshot. Nothing is copied by hand except the People list, which links every entry to its article. If a source is down or returns nothing, the card says so.</p>
   <div id="sources-list" class="grid2"></div>
 </section>
 
@@ -102,8 +102,8 @@
     <p>The best early-stage companies leave public traces before they announce a round: developers start installing their package, a new GitHub organization gains followers, a model gets downloaded, a launch takes off on Hacker News, a team from a top lab starts hiring founding engineers. Each trace alone is noisy. Seen together, and tracked over time, they point to companies people are actually using.</p>
 
     <h2>Step 1. Pull live data</h2>
-    <p>Each time the page opens it asks eleven sources directly (see Sources): GitHub repos and organizations, GitHub profiles, Hugging Face models, datasets and Spaces, npm downloads, Hacker News launches and hiring threads, Hugging Face daily papers, the YC directory, NSF grants, and a curated list of lab departures and awards. Results are kept for 30 minutes so reloading is fast, and the whole scan repeats every hour while the page is open.</p>
-    <p>Four more sources run in the daily update, because they don't allow browser requests: new SEC funding filings (Form D), first rounds and stealth launches in the news, news of lab alumni starting companies, and new websites climbing the Tranco top million. These exist to catch companies that come out of stealth with a big round, which leave no trace on GitHub or Hugging Face. They were chosen by working backwards from 43 startups that blew up this year (see Breakouts).</p>
+    <p>The radar reads 15 sources in all. Each time the page opens it asks eleven of them directly (see Sources): GitHub repos and organizations, GitHub profiles, Hugging Face models, datasets and Spaces, npm downloads, Hacker News launches and hiring threads, Hugging Face daily papers, the YC directory, NSF grants, and a curated list of lab departures and awards. Results are kept for 30 minutes so reloading is fast, and the whole scan repeats every hour while the page is open.</p>
+    <p>Four more sources run in the daily update, because they don't allow browser requests: new SEC funding filings (Form D), first rounds and stealth launches in the news, news of lab alumni starting companies, and new websites climbing the Tranco top million. These exist to catch companies that come out of stealth with a big round, which leave no trace on GitHub or Hugging Face. They were chosen by working backwards from 43 startups that blew up this year (see Backtest).</p>
 
     <h2>Step 2. Match the same company across sources</h2>
     <p>A company appears under different names: a GitHub organization, a Hugging Face account, an npm scope, a website, a name in a hiring post. Items are linked when they share a website domain, an account name, or the same company name once suffixes like Inc, Labs or AI are removed. Linked items are merged into one company, which is what lets a hiring post, a package and a GitHub repo add up.</p>
@@ -121,7 +121,7 @@
     <p>Every day the update records when each company first made the top 100. It also collects the day's big rounds, acquisitions and large funding filings, and checks whether the radar had each company first and how many days earlier. That is the live hit rate on the Breakouts tab. Each breakout is then tracked weekly (open roles, website rank, GitHub stars), so you can see which ones keep growing after the news.</p>
 
     <h2>Keeping it current</h2>
-    <p>The radar never shows stale data: every number is fetched live when you open the page, and the time of each pull is shown. Two optional upgrades make it stronger. First, a free GitHub token in Settings raises GitHub's limit from 60 to 5,000 requests an hour. Second, the daily pipeline in the project files runs the same code once a day on GitHub's servers, saves snapshots and deep data for the top companies, and publishes them with the site, so history and acceleration are there for every visitor from day one and sources that block browsers still show up.</p>
+    <p>The radar never shows stale data: most numbers are fetched live when you open the page, the rest come from the daily update, and the time of each pull is shown. The daily update runs the same code once a day on GitHub's servers, saves snapshots and deep data for the top companies, and publishes them with the site, so history and acceleration are there for every visitor and the sources that block browsers still show up. A free GitHub token in Settings also raises GitHub's limit from 60 to 5,000 requests an hour.</p>
 
     <h2>Limits worth knowing</h2>
     <ul>
@@ -130,6 +130,8 @@
       <li>Some sources (NSF, domain registries, the web archive, pypistats) may refuse requests from a browser. The page labels those clearly; the daily pipeline fills them in.</li>
       <li>Revenue, retention and private usage are not public. This finds who to look at, not whether to invest.</li>
       <li>Some winners leave no public trace until the day they announce. In the 43-company check, 15 had nothing visible 30 days ahead.</li>
+      <li>The SEC asks every requester for a contact email. Until the daily update sends one, the SEC filings source may come back empty, and its card on the Sources tab says so.</li>
+      <li>The live hit rate only counts breakouts that happen after tracking started on Dec 4, 2026, so it means little until a few weeks of data build up.</li>
     </ul>
   </div>
 </section>

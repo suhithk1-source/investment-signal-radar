@@ -129,27 +129,41 @@ flags.t = now;
 
 // 6. Breakouts: big rounds (Series B and later, or $40M+), acquisitions and large Form D filings. Each one is checked
 //    against flags.json: was it in the radar's top 100 before the news? That is the live hit rate.
-const bo = readJson("breakouts.json", { items: [] });
-const seenBo = new Set(bo.items.map((b) => b.slug));
-const addBreakout = (b) => {
+const old = readJson("breakouts.json", { items: [] });
+const bo = Object.assign({}, old, { items: [] });
+const seenBo = new Set();
+// Turn a news headline into a breakout, or null when it is not one (a fund, a price target, "raises questions").
+const NOT_A_NAME = /^(israeli|indian|french|german|chinese|british|uk|us|european|japanese|korean|canadian|ai|startup|the|a|an)\b/i;
+const breakoutFromNews = (n) => {
+  const title = SR.mainHeadline(n.title);
+  if (SR.notFunding(title)) return null;
+  const acq = title.match(/\bacquires?\b[^,]*?\b(?:startup|company|firm|maker|platform|developer|provider)\s+([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})/) ||
+    title.match(/\bacquires?\s+(?:AI\s+)?(?:startup\s+)?([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})/) || title.match(/^([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2}),?\s+(?:is\s+)?acquired by\b/);
+  if (acq) return NOT_A_NAME.test(acq[1]) ? null : { name: acq[1], kind: "acquired", date: n.date, headline: title, url: n.link, source: n.source };
+  const r = SR.parseRound(title);
+  if (!r || !r.name || NOT_A_NAME.test(r.name) || /\b(capital|ventures|partners|vc|fund)$/i.test(r.name)) return null;
+  if (r.amount >= 4e7 || /series [b-z]\b|unicorn|\$\d+(\.\d+)?\s?(b|bn|billion) valuation/i.test(title))
+    return { name: r.name, kind: "round", amount: r.amount, date: n.date, headline: title, url: n.link, source: n.source };
+  return null;
+};
+const addBreakout = (b, kept) => {
+  if (!b) return;
   b.slug = SR.slug(b.name);
   if (!b.slug || b.slug.length < 3 || seenBo.has(b.slug) || SR.isFamous(b.name) || SR.isBigOrg(b.slug)) return;
+  // The same deal under two names ("Aikido" and "Aikido Security") is kept once.
+  if (bo.items.some((x) => x.amount && x.amount === b.amount && (x.slug.startsWith(b.slug) || b.slug.startsWith(x.slug)))) return;
   const id = keyIndex["n:" + b.slug] || keyIndex["d:" + b.slug];
   const f = id && flags.ents[id];
   const when = new Date(b.date).getTime();
   b.flagged = f && f.first < when - 864e5 ? { first: f.first, daysBefore: Math.round((when - f.first) / 864e5), best: f.best } : null;
-  b.seen = now; seenBo.add(b.slug); bo.items.push(b);
+  b.seen = kept ? kept.seen : now; if (kept && kept.track) b.track = kept.track;
+  seenBo.add(b.slug); bo.items.push(b);
 };
+// Re-check what earlier runs saved with today's rules, so old junk drops out and names get cleaned up.
+for (const b of old.items || []) addBreakout(b.kind === "filing" ? Object.assign({}, b) : breakoutFromNews({ title: b.headline, date: b.date, link: b.url, source: b.source }), b);
 try {
   const news = await SR.newsHeadlines(['(raises OR "Series B" OR "Series C" OR acquires OR "acquired by" OR unicorn) (AI OR agents OR LLM OR robotics)'], 7, true);
-  news.forEach((n) => {
-    const acq = n.title.match(/\bacquires?\s+(?:AI\s+)?(?:startup\s+)?([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})/) || n.title.match(/^([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2}),?\s+(?:is\s+)?acquired by\b/);
-    if (acq) return addBreakout({ name: acq[1], kind: "acquired", date: n.date, headline: n.title, url: n.link, source: n.source });
-    const r = SR.parseRound(n.title);
-    if (!r || !r.name) return;
-    if (r.amount >= 4e7 || /series [b-z]\b|unicorn|\$\d+(\.\d+)?\s?(b|bn|billion) valuation/i.test(n.title))
-      addBreakout({ name: r.name, kind: "round", amount: r.amount, date: n.date, headline: n.title, url: n.link, source: n.source });
-  });
+  news.forEach((n) => addBreakout(breakoutFromNews(n)));
 } catch (e) { log("breakouts news", e.message); }
 (results.formd || []).filter((x) => x.formd && x.formd.sold >= 3e7 && !x.formd.vehicle).forEach((x) =>
   addBreakout({ name: x.name, kind: "filing", amount: x.formd.sold, date: x.date, headline: x.desc, url: x.evidence[0].u, source: "SEC Form D" }));
@@ -166,10 +180,12 @@ for (const b of bo.items.filter((b) => now - b.seen < 365 * 864e5)) {
   if (id && !b.flagged && flags.ents[id] && flags.ents[id].first < new Date(b.date).getTime() - 864e5) b.flagged = { first: flags.ents[id].first, daysBefore: Math.round((new Date(b.date).getTime() - flags.ents[id].first) / 864e5), best: flags.ents[id].best };
 }
 bo.items = bo.items.filter((b) => now - new Date(b.date).getTime() < 400 * 864e5).sort((a, b) => (b.date > a.date ? 1 : -1));
-const fl = bo.items.filter((b) => b.flagged);
-const leads = fl.map((b) => b.flagged.daysBefore).sort((a, b) => a - b);
-bo.stats = { total: bo.items.length, flagged: fl.length, hitRate: bo.items.length ? fl.length / bo.items.length : null, medianLeadDays: leads.length ? leads[Math.floor(leads.length / 2)] : null, trackingSince: bo.since || now };
 bo.since = bo.since || now; bo.t = now;
+// Only breakouts in the news after tracking began can count: before that, the radar had no record of what it ranked.
+bo.items.forEach((b) => { b.counted = new Date(b.date).getTime() > bo.since; });
+const counted = bo.items.filter((b) => b.counted), fl = counted.filter((b) => b.flagged);
+const leads = fl.map((b) => b.flagged.daysBefore).sort((a, b) => a - b);
+bo.stats = { total: bo.items.length, counted: counted.length, flagged: fl.length, hitRate: counted.length ? fl.length / counted.length : null, medianLeadDays: leads.length ? leads[Math.floor(leads.length / 2)] : null, trackingSince: bo.since };
 log("breakouts", bo.items.length, "flagged first", fl.length);
 
 // 7. Write files. Trim internal fields to keep them small.

@@ -320,9 +320,9 @@
    "outcomeDate": "2026-09-08",
    "before": {
     "signal": "Open-source breakout",
-    "date": "2026-07-02",
-    "text": "HN front page with 404 points; 25K GitHub stars",
-    "url": "https://herdr.dev/"
+    "date": "2026-06-29",
+    "text": "Hacker News front page, 166 points, then 404 points three days later; GitHub repo created in March",
+    "url": "https://news.ycombinator.com/item?id=48714802"
    },
    "added": null,
    "note": ""

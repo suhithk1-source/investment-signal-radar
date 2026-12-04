@@ -517,11 +517,12 @@
         const W = 21, from = SR.isoDaysAgo(W), to = SR.isoDaysAgo(0);
         const qs = ['"Other Technology"', "Computers", "Telecommunications"];
         const hits = {};
+        let searchErr = null;
         for (const q of qs) {
           for (let start = 0; start < 600; start += 100) {
             const u = "https://efts.sec.gov/LATEST/search-index?q=" + enc(q) + "&forms=D&dateRange=custom&startdt=" + from + "&enddt=" + to + "&from=" + start;
             let d;
-            try { d = await SR.http(u, { ttlMin: 360 }); } catch (e) { if (!Object.keys(hits).length && q === qs[0] && start === 0) throw e; break; }
+            try { d = await SR.http(u, { ttlMin: 360 }); } catch (e) { searchErr = e; break; }
             const list = (d.hits && d.hits.hits) || [];
             list.forEach((h) => {
               const x = h._source || {};
@@ -536,6 +537,7 @@
             if (list.length < 100 || start + 100 >= total) break;
           }
         }
+        if (!Object.keys(hits).length) throw new Error("the SEC search returned no filings" + (searchErr ? " (" + searchErr.message + ")" : ""));
         // Investor vehicles: a lead investor often sets up a one-company fund ("Roo Capital Comp AI Holdings, LLC",
         // "HII Mercor-01") to buy into a round, and files for it before the round is announced.
         for (const q of ['"a Series of"', "SPV", '"Holdings, LLC"']) {
@@ -560,6 +562,9 @@
         cand.sort((a, b) => (a.spv ? 1 : 0) - (b.spv ? 1 : 0));
         const docs = await SR.pool(cand.slice(0, 450), 4, (h) =>
           SR.http("https://www.sec.gov/Archives/edgar/data/" + h.cik + "/" + h.adsh.replace(/-/g, "") + "/primary_doc.xml", { text: true, ttlMin: 10080 }).then((xml) => ({ h, xml })), 120);
+        const failed = docs.filter((r) => !r || r.__error);
+        if (docs.length && failed.length === docs.length)
+          throw new Error("the SEC turned away all " + docs.length + " filing reads. The SEC asks every requester for a contact email (" + ((failed[0] && failed[0].__error && failed[0].__error.message) || "no answer") + ")");
         const tag = (xml, t) => { const m = String(xml).match(new RegExp("<" + t + ">([\\s\\S]*?)</" + t + ">")); return m ? SR.stripHtml(m[1]).trim() : ""; };
         const st = SR.settings();
         const investors = (st.investors || []).map((n) => ({ n, r: new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+(?:[A-Z]\\.?\\s+)?") + "\\b", "i") }));
@@ -628,9 +633,12 @@
         const items = await SR.newsHeadlines(["(raises OR \"pre-seed\" OR \"seed round\" OR \"seed funding\" OR \"emerges from stealth\" OR \"out of stealth\") (AI OR agents OR LLM OR robotics)"], 30, true);
         const out = [], seen = {};
         items.forEach((n) => {
-          const r = SR.parseRound(n.title);
-          if (!r || !r.name) return;
-          if (/series [b-z]\b/i.test(n.title) || r.amount >= 1e8) return;
+          const title = SR.mainHeadline(n.title);
+          if (SR.notFunding(title)) return;
+          const r = SR.parseRound(title);
+          if (!r || !r.name || /\b(capital|ventures|partners|vc|fund)$/i.test(r.name)) return;
+          if (!r.amount && !/\b(pre-?seed|seed|series a|stealth|funding|round)\b/i.test(title)) return;
+          if (/series [b-z]\b/i.test(title) || r.amount >= 1e8) return;
           if (!SR.thesisHits(n.title).length && !/\b(ai|agent|agents|llm|model|robot\w*|autonom\w*|intelligence|inference|gpu)\b/i.test(n.title)) return;
           const k = SR.slug(r.name);
           if (!k || k.length < 3 || SR.isFamous(r.name) || SR.isBigOrg(k)) return;
@@ -663,6 +671,9 @@
         items.forEach((n) => {
           const labsHit = SR.labsIn(n.title);
           if (!labsHit.length) return;
+          // Skip the labs' own product news ("Google DeepMind launches Genie 4"). Only people leaving, or alumni, count.
+          if (/^(google\s+)?(deepmind|openai|anthropic|meta|nvidia|xai|microsoft)\b[^,:;]{0,30}?\b(launch|unveil|release|introduc|announc|debut|roll)/i.test(n.title)) return;
+          if (!SR.alumniOf(n.title).length && !/\b(former|ex-\w+|alum\w*|veterans?|researchers?|founders?|employees?|engineers?|scientists?|execs?|leaves?|left|quits?|departs?|team)\b/i.test(n.title)) return;
           if (!/\b(startup|stealth|launch\w*|found\w*|raise\w*|new company|leaves?|left|quit\w*|spin\w*)\b/i.test(n.title)) return;
           const r = SR.parseRound(n.title) || {};
           let name = r.name || SR.companyFromHeadline(n.title);
@@ -684,7 +695,7 @@
       id: "traffic", pointInTime: true, serverOnly: true, name: "New websites climbing the top million", category: "Usage",
       provider: "Tranco list", endpoint: "https://tranco-list.eu/", docs: "https://tranco-list.eu/methodology",
       measures: "Real visitors. Tranco ranks the top million websites every day from several traffic sources. An AI product site that enters the top million, or climbs fast, is getting real users, often before the company raises.",
-      method: "Compares today's Tranco top million with the list from 30 days earlier and keeps AI-looking sites (.ai domains, or names with ai, agent, gpt, llm or labs) that are new to the list or climbed at least 2 times, now ranked inside the top 400,000. Big companies and known names are dropped. Runs in the daily update only.",
+      method: "Compares today's Tranco top million with the list from 30 days earlier and keeps AI-looking sites (.ai domains, or names with ai, agent, gpt, llm or labs, on common startup endings like .com, .io or .app, with adult and gambling sites removed) that are new to the list or climbed at least 2 times, now ranked inside the top 400,000. Big companies and known names are dropped. Runs in the daily update only.",
       scoring: "50% current rank (higher is better), 50% climb over 30 days (new entries count as a full climb).",
       async run() {
         if (!SR.server || !SR.tranco) throw new Error("Runs in the daily update only");
@@ -693,8 +704,11 @@
         const out = [];
         now.forEach((rank, dom) => {
           if (rank > 400000) return;
-          const label = dom.split(".")[0];
-          const aiish = /\.ai$/.test(dom) || /(^|[^a-z])(ai|agents?|gpt|llm|labs)([^a-z]|$)|ai$|agent|gpt|llm/.test(label);
+          const label = dom.split(".")[0], tld = dom.split(".").slice(1).join(".");
+          // Common startup endings only, and words that read as AI (not "dub-ai", "hent-ai" or "agen-togel").
+          if (!/^(ai|com|io|app|dev|co|so|tech|xyz|sh|run|inc|studio|build|us)$/.test(tld)) return;
+          if (/hentai|porn|sex|xxx|nsfw|nude|escort|togel|slot|casino|gacor|judi|toto|betting|^bet|bet\d|bet$|jav\d|javhd|onlyfans|undress|nudify|deepnude|dubai|bonsai|thai|mumbai|shanghai|samurai|chennai|kawaii|hawaii/.test(label)) return;
+          const aiish = tld === "ai" || /(^|-)(ai|agents?|gpt|llm|labs)(-|$)|^(gpt|llm)|^ai\d|(gpt|llm|agents?|labs)$/.test(label);
           if (!aiish || !SR.isCompanyHost(dom) || SR.isFamous(label) || SR.isBigOrg(label)) return;
           const prev = before && before.get(dom);
           const climb = prev ? prev / rank : null;

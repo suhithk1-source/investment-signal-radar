@@ -60,7 +60,15 @@
         const snap = latest && latest.results && latest.results[src.id];
         if (snap && snap.length) {
           state.results[src.id] = snap;
-          state.status[src.id] = { state: "snapshot", n: snap.length, t: latest.t, error: e.message };
+          const ps = (latest.status || {})[src.id];
+          state.status[src.id] = { state: "snapshot", n: snap.length, t: latest.t, error: ps && ps.ok === false ? "the last daily update could not read it, so these items are from an earlier day: " + ps.error : src.serverOnly ? "" : e.message };
+        } else if (src.serverOnly && latest && latest.status && latest.status[src.id]) {
+          // Daily-update source with nothing in today's snapshot: say why, from the update's own record.
+          const ps = latest.status[src.id];
+          state.results[src.id] = [];
+          state.status[src.id] = ps.ok
+            ? { state: "snapshot", n: 0, t: latest.t, error: "the last daily update found nothing that passed the filters" }
+            : { state: "error", error: "the last daily update could not read it: " + ps.error, t: latest.t };
         } else {
           state.results[src.id] = [];
           state.status[src.id] = { state: "error", error: e.message, t: Date.now() };
