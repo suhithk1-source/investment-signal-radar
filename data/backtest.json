@@ -337,7 +337,7 @@
   },
   {
    "name": "Test 3. Forward test from June 4",
-   "text": "The radar's point in time sources (Hacker News launches and hiring posts, Hugging Face papers, the YC directory, new GitHub repos) were replayed as of June 4, 2026, which gave about 30 candidates. Each was then searched for rounds, sales and revenue news through December 3. This is the only test that measures how many picks turn out well, and it used the original sources only. Run it yourself with: node pipeline/backtest.mjs 2026-06-04"
+   "text": "The radar's point in time sources (Hacker News launches and hiring posts, Hugging Face papers, the YC directory, new GitHub repos) were replayed as of June 4, 2026, which gave about 30 candidates. Each was then searched for rounds, sales and revenue news through December 3. This is the only test that measures how many picks turn out well, and it used only the sources that existed on June 4. Run it yourself with: node pipeline/backtest.mjs 2026-06-04"
   }
  ]
 }
