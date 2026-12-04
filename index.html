@@ -18,7 +18,7 @@
     <div class="statusbar"><span id="status-text">Starting…</span><button id="rescan" class="btn small">Rescan now</button></div>
   </div>
   <nav class="wrap">
-    <a href="#radar">Radar</a><a href="#sources">Sources</a><a href="#dive">Deep dive</a><a href="#people">People</a><a href="#watch">Watchlist <span id="watch-count"></span></a><a href="#backtest">Backtest</a><a href="#method">Method</a><a href="#settings">Settings</a>
+    <a href="#radar">Radar</a><a href="#sources">Sources</a><a href="#dive">Deep dive</a><a href="#people">People</a><a href="#watch">Watchlist <span id="watch-count"></span></a><a href="#breakouts">Breakouts</a><a href="#backtest">Backtest</a><a href="#method">Method</a><a href="#settings">Settings</a>
   </nav>
 </header>
 
@@ -82,6 +82,12 @@
   <div id="watch-list" class="grid2"></div>
 </section>
 
+<!-- BREAKOUTS -->
+<section id="tab-breakouts" class="tab">
+  <h1>Breakouts</h1>
+  <div id="breakouts-body"><p class="lead">Companies that just blew up, and whether the radar had them first. Loads from <code>data/breakouts.json</code>.</p></div>
+</section>
+
 <!-- BACKTEST -->
 <section id="tab-backtest" class="tab">
   <h1>Backtest</h1>
@@ -97,6 +103,7 @@
 
     <h2>Step 1. Pull live data</h2>
     <p>Each time the page opens it asks eleven sources directly (see Sources): GitHub repos and organizations, GitHub profiles, Hugging Face models, datasets and Spaces, npm downloads, Hacker News launches and hiring threads, Hugging Face daily papers, the YC directory, NSF grants, and a curated list of lab departures and awards. Results are kept for 30 minutes so reloading is fast, and the whole scan repeats every hour while the page is open.</p>
+    <p>Four more sources run in the daily update, because they don't allow browser requests: new SEC funding filings (Form D), first rounds and stealth launches in the news, news of lab alumni starting companies, and new websites climbing the Tranco top million. These exist to catch companies that come out of stealth with a big round, which leave no trace on GitHub or Hugging Face. They were chosen by working backwards from 43 startups that blew up this year (see Breakouts).</p>
 
     <h2>Step 2. Match the same company across sources</h2>
     <p>A company appears under different names: a GitHub organization, a Hugging Face account, an npm scope, a website, a name in a hiring post. Items are linked when they share a website domain, an account name, or the same company name once suffixes like Inc, Labs or AI are removed. Linked items are merged into one company, which is what lets a hiring post, a package and a GitHub repo add up.</p>
@@ -110,6 +117,9 @@
     <h2>Step 5. Dig deeper on a company</h2>
     <p>Deep dive goes two or three steps past the surface numbers: star timestamps instead of star totals, commit trend, the past employers of top contributors (a talent-magnet signal), open roles split into engineering, research and go-to-market (sales hiring usually means paying customers), a year of package installs, mentions by month, and domain age.</p>
 
+    <h2>Step 6. Check the radar against what actually happened</h2>
+    <p>Every day the update records when each company first made the top 100. It also collects the day's big rounds, acquisitions and large funding filings, and checks whether the radar had each company first and how many days earlier. That is the live hit rate on the Breakouts tab. Each breakout is then tracked weekly (open roles, website rank, GitHub stars), so you can see which ones keep growing after the news.</p>
+
     <h2>Keeping it current</h2>
     <p>The radar never shows stale data: every number is fetched live when you open the page, and the time of each pull is shown. Two optional upgrades make it stronger. First, a free GitHub token in Settings raises GitHub's limit from 60 to 5,000 requests an hour. Second, the daily pipeline in the project files runs the same code once a day on GitHub's servers, saves snapshots and deep data for the top companies, and publishes them with the site, so history and acceleration are there for every visitor from day one and sources that block browsers still show up.</p>
 
@@ -119,6 +129,7 @@
       <li>Matching by name can occasionally merge two different companies with the same name. Open the row to check which accounts were linked.</li>
       <li>Some sources (NSF, domain registries, the web archive, pypistats) may refuse requests from a browser. The page labels those clearly; the daily pipeline fills them in.</li>
       <li>Revenue, retention and private usage are not public. This finds who to look at, not whether to invest.</li>
+      <li>Some winners leave no public trace until the day they announce. In the 43-company check, 15 had nothing visible 30 days ahead.</li>
     </ul>
   </div>
 </section>
@@ -158,6 +169,7 @@
 <script src="js/sources.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/backtest-view.js"></script>
+<script src="js/breakouts-view.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

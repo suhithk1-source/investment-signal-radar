@@ -319,10 +319,11 @@
  ],
  "lessons": [
   "Strongest on companies developers actually use. It flagged 4 of the 13 startups with a public product or code, but 0 of the 8 that came out of stealth with the round.",
-  "The biggest rounds (Embo $110M, Dream Labs $90M, Hone $60M, AIR $50M) were about who the founders were, not public usage. Catching those needs news of people leaving top labs, so keep the departures list in Settings up to date.",
+  "The biggest rounds (Embo $110M, Dream Labs $90M, Hone $60M, AIR $50M) were about who the founders were, not public usage. Catching those needs news of people leaving top labs, so keep the departures list in Settings up to date. Lab alumni news and SEC filings are now read automatically for this.",
   "Agreement between sources was the best tell: of the two June 4 companies with two kinds of evidence, Paradev went on to raise from Union Square Ventures. The other, Rudus, had no round found.",
   "Herdr's breakout posts were ordinary front-page stories, not Show HN. The Hacker News source now also counts front-page posts about a product that link to its own site or repo.",
-  "YC companies usually raise after Demo Day anyway, and 4 of the 6 forward hits were YC. A YC listing alone counts for little."
+  "YC companies usually raise after Demo Day anyway, and 4 of the 6 forward hits were YC. A YC listing alone counts for little.",
+  "December update: working backwards from 43 winners (see Breakouts), the original signals could see 17 of them 30+ days early. Four new signals (SEC funding filings, first rounds in the news, lab alumni news, website traffic ranks) raise that to 28. The same list was used to pick the signals, so expect less on future winners."
  ],
  "caveat": "Caveats: the sample is small and both lists came from public searches, so they're not complete. GitHub stars and Hugging Face likes are today's counts, which flatters older signals. Lead times are measured from the first signal the radar's thresholds would have picked up to the public announcement, and a round often closes weeks before it's announced."
 }

@@ -8,7 +8,8 @@
 // Only sources that can be filtered by date are replayed (GitHub repos and orgs by creation date, Hacker News launches
 // and hiring threads, Hugging Face daily papers, NSF grants). Live-only sources (Hugging Face trending, npm search,
 // GitHub profiles, YC directory) are skipped. GitHub star counts are today's, which flatters older repos; treat
-// GitHub hits as weaker evidence.
+// GitHub hits as weaker evidence. The SEC filing, funding news and lab alumni news sources are replayed too
+// (by filing date and by news date). Website traffic ranks are not replayed.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -20,13 +21,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = ROOT;
 const store = new Map();
 const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k), key: (i) => Array.from(store.keys())[i], get length() { return store.size; } };
-const ctx = { console, fetch: (u, o) => fetch(u, Object.assign({}, o, { headers: Object.assign({ "User-Agent": "signal-radar-backtest" }, (o || {}).headers) })), AbortController, setTimeout, clearTimeout, URL, localStorage, Date, Math, JSON, Promise };
+const UA = (u) => (/(^|\.)sec\.gov\//.test(String(u).replace(/^https?:\/\//, "")) ? process.env.SEC_USER_AGENT || "signal-radar-pipeline research" : "signal-radar-backtest");
+const ctx = { console, fetch: (u, o) => fetch(u, Object.assign({}, o, { headers: Object.assign({ "User-Agent": UA(u) }, (o || {}).headers) })), AbortController, setTimeout, clearTimeout, URL, localStorage, Date, Math, JSON, Promise };
 ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["config", "core", "sources", "engine"]) vm.runInContext(fs.readFileSync(path.join(SITE, "js", f + ".js"), "utf8"), ctx, { filename: f + ".js" });
 const SR = ctx.SR;
 SR.saveSettings({ githubToken: process.env.GITHUB_TOKEN || "", cacheMinutes: 0, windowDays: 120 });
 SR.asOf = new Date(asOfStr + "T23:59:59Z").getTime();
+SR.server = true;
 
 const results = {};
 for (const src of SR.SOURCES.filter((s) => s.pointInTime)) {

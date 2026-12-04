@@ -40,7 +40,7 @@
   SR.keysOf = keysOf;
 
   const KEY_PRIORITY = ["d:", "g:", "h:", "s:", "n:", "p:", "x:"];
-  const NAME_PRIORITY = ["yc", "hiring", "launch", "grants", "people", "ghorg", "papers", "alumni", "npm", "github", "hf"];
+  const NAME_PRIORITY = ["yc", "rounds", "hiring", "launch", "grants", "people", "labnews", "formd", "ghorg", "papers", "alumni", "npm", "github", "hf", "traffic"];
 
   SR.buildEntities = function (results) {
     const st = SR.settings();

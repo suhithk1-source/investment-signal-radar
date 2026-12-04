@@ -85,7 +85,13 @@
     "ycombinator.com", "news.ycombinator.com", "producthunt.com", "apple.com", "microsoft.com", "nvidia.com",
     "amazon.com", "meta.com", "openai.com", "anthropic.com", "deepmind.google", "bit.ly", "t.co", "gitee.com",
     "modelscope.cn", "zenodo.org", "researchgate.net", "semanticscholar.org", "dl.acm.org", "ieee.org",
-    "streamlit.app", "gradio.live", "replit.app", "web.app", "firebaseapp.com", "githubusercontent.com"
+    "streamlit.app", "gradio.live", "replit.app", "web.app", "firebaseapp.com", "githubusercontent.com",
+    "workers.dev", "fly.dev", "onrender.com", "railway.app", "up.railway.app", "hf.space", "surge.sh", "replit.dev",
+    "lovable.app", "framer.website", "framer.app", "webflow.io", "wixsite.com", "carrd.co", "gitbook.io", "mintlify.app",
+    "deno.dev", "azurewebsites.net", "amazonaws.com", "appspot.com", "blogspot.com", "wordpress.com", "ghost.io",
+    "reddit.com", "bsky.app", "threads.net", "instagram.com", "tiktok.com", "facebook.com", "figma.com", "calendly.com",
+    "typeform.com", "forms.gle", "linktr.ee", "beehiiv.com", "itch.io", "chromewebstore.google.com", "apps.apple.com",
+    "play.google.com", "marketplace.visualstudio.com", "codeberg.org", "bitbucket.org", "sourceforge.net"
   ];
   SR.host = function (url) {
     if (!url) return "";
@@ -130,6 +136,85 @@
     const labs = SR.settings().labs, out = [];
     labs.forEach((l) => { if (l.terms.some((t) => termRegex(t).test(text || ""))) out.push(l.name); });
     return out;
+  };
+  // ---------- news headlines (Google News RSS, plus TechCrunch's venture feed for live runs) ----------
+  // Reads headlines from the last `days` days, in weekly windows so more than one page of results comes back.
+  // In backtest mode (SR.asOf), the date window ends on the as-of day, so only headlines from before then count.
+  SR.newsHeadlines = async function (queries, days, withTechCrunch) {
+    const out = [], seen = new Set();
+    const tag = (x, t) => { const m = String(x).match(new RegExp("<" + t + "[^>]*>([\\s\\S]*?)</" + t + ">")); return m ? SR.stripHtml(m[1].replace(/^<!\[CDATA\[|\]\]>$/g, "")).trim() : ""; };
+    const parse = (xml, srcName) => (String(xml).match(/<item>[\s\S]*?<\/item>/g) || []).forEach((b) => {
+      let title = tag(b, "title"); const source = tag(b, "source") || srcName || "";
+      if (source && title.endsWith(" - " + source)) title = title.slice(0, -(" - " + source).length);
+      const d = new Date(tag(b, "pubDate")); if (isNaN(d)) return;
+      if (d.getTime() > SR.now() || SR.now() - d.getTime() > days * 864e5) return;
+      const k = title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 70);
+      if (!title || seen.has(k)) return; seen.add(k);
+      out.push({ title, link: tag(b, "link"), date: d.toISOString(), source });
+    });
+    const windows = [];
+    for (let a = days; a > 0; a -= 7) windows.push([Math.min(days, a), Math.max(0, a - 7)]);
+    let ok = 0, lastErr = null;
+    for (const q of queries) {
+      for (const [a, b] of windows) {
+        const qq = q + " after:" + SR.isoDaysAgo(a) + " before:" + SR.isoDaysAgo(b - 1);
+        try { parse(await SR.http("https://news.google.com/rss/search?q=" + encodeURIComponent(qq) + "&hl=en-US&gl=US&ceid=US:en", { text: true, ttlMin: 180 })); ok++; }
+        catch (e) { lastErr = e; }
+      }
+    }
+    if (withTechCrunch && !SR.asOf) {
+      try { parse(await SR.http("https://techcrunch.com/category/venture/feed/", { text: true, ttlMin: 180 }), "TechCrunch"); ok++; } catch (e) { lastErr = lastErr || e; }
+    }
+    if (!ok && lastErr) throw lastErr;
+    return out.sort((x, y) => (y.date > x.date ? 1 : -1));
+  };
+  // "Acme raises $12M seed to build ..." -> { name: "Acme", amount: 12000000 }. Returns null when no name can be read.
+  SR.parseRound = function (title) {
+    const t = String(title || "").replace(/^(exclusive|scoop|report|breaking)\s*[:|-]\s*/i, "").replace(/[‘’]/g, "'");
+    const m = t.match(/^(.{2,90}?)\s+(?:has\s+)?(raises|raised|lands|landed|secures|secured|bags|nabs|closes|closed|nets|snags|picks up|scores|grabs|emerges from stealth|comes out of stealth|exits stealth|launches out of stealth|debuts|unveils)\b/i);
+    const amt = (t.match(/\$\s?(\d+(?:\.\d+)?)\s?(billion|bn|b|million|mn|m|k)\b/i) || []);
+    const mult = amt[2] ? (/^b/i.test(amt[2]) ? 1e9 : /^k/i.test(amt[2]) ? 1e3 : 1e6) : 0;
+    const amount = amt[1] ? +amt[1] * mult : 0;
+    if (!m) return amount ? { name: "", amount } : null;
+    let n = m[1].trim();
+    const comma = n.split(/,\s+/);
+    if (comma.length > 1) n = /\b(startup|company|firm|maker|lab|platform)\b/i.test(comma[0]) && !/\b(startup|company)\s+[A-Z]/.test(comma[0]) ? comma[1] : comma[0];
+    n = n.replace(/^.*\b(startups?|company|firm|maker|developer|lab|platform|unicorn|provider|builder|spinout|spin-off|venture)\s+/i, "")
+      .replace(/^(the|a|an)\s+/i, "").replace(/'s?$/, "").replace(/\s+\(.*\)$/, "").trim();
+    const words = n.split(/\s+/);
+    if (!n || words.length > 4 || !/^[A-Z0-9]/.test(n) || /^(ai|the|this|how|why|what|who|startup|exclusive|former|ex)$/i.test(n)) return amount ? { name: "", amount } : null;
+    return { name: n, amount };
+  };
+  // Name of the company an investor vehicle was set up for: "Roo Capital Comp AI Holdings, LLC" -> "Comp AI",
+  // "HII Mercor-01" -> "Mercor", "acme a Series of XYZ Fund LLC" -> "acme". Returns "" when no company can be read.
+  SR.spvTarget = function (display) {
+    let n = String(display || "").replace(/\s*\(CIK[^)]*\)\s*$/i, "").trim();
+    if (/real estate|realty|propert|apartment|housing|hotel|land|oil|gas|energy|mortgage|lending|credit|loan|music|film|wine|cattle|farm/i.test(n)) return "";
+    const ser = n.match(/^(.+?)\s*,?\s+a\s+series\s+of\s+/i);
+    if (ser) n = ser[1];
+    else {
+      n = n.replace(/[,.]?\s*(l\.?l\.?c\.?|l\.?p\.?|ltd\.?|inc\.?)\s*$/i, "").replace(/\s*-?\s*\d{1,3}$/, "")
+        .replace(/\s+(holdings?|spv|co-?invest(ment)?|investment|investors?|vehicle|fund(\s+[ivx]+)?|series\s+\w+)\s*$/i, "").trim();
+      const firm = n.match(/^(.*?\b(capital|ventures|vc|partners|fund|funds|investments|angels|syndicate|group|management|advisors|equity))\s+(.+)$/i);
+      if (firm) n = firm[3];
+      else { const w = n.split(/\s+/); if (w.length >= 2 && /^[A-Z]{2,4}$/.test(w[0])) n = w.slice(1).join(" "); else return ""; }
+    }
+    n = n.replace(/^(spv|fund)\s+/i, "").trim();
+    if (!n || n.length < 3 || n.split(/\s+/).length > 4 || /\b(fund|capital|ventures|partners|holdings|opportunit|growth|secondary|portfolio|diversified|tech|technology|ai)$/i.test(n) && n.split(/\s+/).length === 1) return "";
+    if (/^(fund|capital|ventures|partners|holdings|opportunity|opportunities|growth|secondary|portfolio|series|master|feeder|offshore|onshore|global|select|strategic)\b/i.test(n)) return "";
+    return n;
+  };
+  // Pull a company name out of a headline like "Former OpenAI researchers launch Acme" or "... startup called Acme".
+  SR.companyFromHeadline = function (title) {
+    const t = String(title || "");
+    const pats = [/\b(?:startup|company|lab|venture)\s+(?:called|named|dubbed)\s+([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})/,
+      /\b(?:launch(?:es|ed)?|found(?:s|ed)?|start(?:s|ed)?|unveil(?:s|ed)?|debut(?:s|ed)?)\s+(?:new\s+)?(?:AI\s+)?(?:startup\s+)?([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})/,
+      /\bjoins?\s+([A-Z][\w.&-]*(?:\s[A-Z][\w.&-]*){0,2})\b/];
+    for (const p of pats) {
+      const m = t.match(p);
+      if (m && !/^(AI|A|An|The|New|Startup|Stealth|OpenAI|Anthropic|Google|DeepMind|Meta|Nvidia|xAI|Microsoft|Apple|Amazon)$/i.test(m[1])) return m[1].replace(/[,.:;]+$/, "");
+    }
+    return "";
   };
   // Lab mentioned as a past employer ("ex-OpenAI", "former DeepMind researcher", "prev @Anthropic" ...)
   SR.alumniOf = function (text) {

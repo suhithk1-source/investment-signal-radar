@@ -33,7 +33,7 @@ window.SR_CONFIG = {
     { name: "Meta AI / FAIR", terms: ["meta ai", "FAIR", "facebook ai", "meta superintelligence", "MSL"] },
     { name: "xAI", terms: ["xAI", "x.ai"] },
     { name: "Microsoft Research", terms: ["microsoft research", "MSR"] },
-    { name: "NVIDIA Research", terms: ["nvidia research"] },
+    { name: "NVIDIA Research", terms: ["nvidia research", "nvidia gear", "ex-nvidia", "former nvidia", "nvidia researcher", "nvidia researchers"] },
     { name: "Apple ML", terms: ["apple ml", "apple ai"] },
     { name: "Mistral", terms: ["mistral"] },
     { name: "Thinking Machines", terms: ["thinking machines"] },
@@ -57,7 +57,11 @@ window.SR_CONFIG = {
     "allenai", "mozilla", "jetbrains", "vercel", "cloudflare", "databricks", "snowflake",
     "langchain-ai", "run-llama", "ollama", "vllm-project", "sgl-project", "pytorch", "tensorflow",
     "unslothai", "lmstudio-community", "bartowski", "mlx-community", "unsloth", "openbmb",
-    "baai", "black-forest-labs", "lightricks", "stepfun-ai", "minimaxai", "inclusionai", "xiaomimimo"
+    "baai", "black-forest-labs", "lightricks", "stepfun-ai", "minimaxai", "inclusionai", "xiaomimimo",
+    "expo", "posthog", "paddlepaddle", "huawei", "huawei-csl", "tongyilab", "xiaomi", "vercel-labs", "n8n-io",
+    "davidau", "mradermacher", "thebloke", "nousresearch", "microsoftresearch", "google-gemini", "googlecloudplatform",
+    "openai-community", "nvidia-nemo", "aws-samples", "azure-samples", "netflix", "uber", "airbnb", "shopify", "stripe",
+    "supabase", "mongodb", "elastic", "redis", "docker", "hashicorp", "grafana", "github", "gitlab"
   ],
 
   // Companies that are already widely known or have raised large rounds.
@@ -69,7 +73,7 @@ window.SR_CONFIG = {
     "glean", "sierra", "decagon", "figure", "physical intelligence", "skild", "safe superintelligence",
     "thinking machines", "reflection ai", "poolside", "magic", "character ai", "midjourney",
     "discovery loop", "mirendil", "ineffable intelligence", "humans&", "embo", "cerebras", "groq",
-    "openrouter", "lovable", "bolt", "windsurf", "n8n", "dify", "crewai", "openclaw"
+    "openrouter", "lovable", "bolt", "windsurf", "n8n", "dify", "crewai", "openclaw", "browser-use", "browser use", "copilotkit", "posthog", "expo", "mem0", "e2b", "letta", "cline", "continue", "langfuse", "unsloth"
   ],
 
   // How much each kind of signal counts (0 to 1). Adjustable in Settings.
@@ -84,8 +88,23 @@ window.SR_CONFIG = {
     npm: 0.70,        // package downloads and download spikes
     yc: 0.50,         // accelerator batches
     grants: 0.45,     // government research grants to small companies
-    people: 0.60      // tracked lab departures and award winners
+    people: 0.60,     // tracked lab departures and award winners
+    formd: 0.70,      // SEC funding filings, often filed before the round is announced
+    rounds: 0.65,     // first (pre-seed, seed) rounds and stealth launches in the news
+    labnews: 0.55,    // news of lab alumni starting companies
+    traffic: 0.60     // new or fast-climbing websites in the Tranco top million
   },
+
+  // Early-stage AI investors whose names on a Form D (as a director) mark a serious round.
+  // Matched against the people listed in each filing. Edit freely.
+  investors: [
+    "Samir Kaul", "Vinod Khosla", "Jack Altman", "Sarah Catanzaro", "Elad Gil", "Nat Friedman", "Daniel Gross",
+    "Sarah Guo", "Martin Casado", "Matt Bornstein", "Bucky Moore", "Saam Motamedi", "Jerry Chen", "Seth Rosenberg",
+    "Mike Volpi", "Bryan Offutt", "Mamoon Hamid", "Ilya Fushman", "Konstantine Buhler", "Pat Grady", "Sonya Huang",
+    "Eric Vishria", "Peter Fenton", "Chetan Puttagunta", "Miles Grimshaw", "Anjney Midha", "Lenny Pruss",
+    "Sunil Dhaliwal", "Ashu Garg", "Jaya Gupta", "Joanne Chen", "Pete Flint", "Mar Hershenson", "Pejman Nozad",
+    "Rob Toews", "Jordan Jacobs", "Leigh Marie Braswell", "Lan Xuezhao", "Garry Tan", "Aaron Harris"
+  ],
 
   // Researchers who publicly left a top lab to start something.
   // Each line names its public source. Edit, add or remove entries in Settings.

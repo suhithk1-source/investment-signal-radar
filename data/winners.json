@@ -1,0 +1,531 @@
+{
+ "asOf": "2026-12-04",
+ "total": 43,
+ "before": 17,
+ "after": 28,
+ "question": "Working backwards from AI startups that blew up between June and December 2026: which ones left a public trace at least 30 days before the big news, in a place the radar reads?",
+ "method": "43 startups that raised a large round, hit fast revenue or were acquired between mid-June and early December 2026, picked to include stealth launches. For each one, public records were searched for the earliest sign: GitHub and Hugging Face accounts, Hacker News posts, accelerator batches, SEC Form D filings, job boards, news of earlier rounds, and founders leaving top labs. A company counts as caught only when a source the radar reads showed it at least 30 days before the big news.",
+ "signals": [
+  {
+   "signal": "First rounds in the news",
+   "catches": 6,
+   "also": 4,
+   "note": "Small first rounds (pre-seed, seed) months before the big one. Also covers Comp AI, Kernel, Conductor and Applied Compute, which other signals already caught."
+  },
+  {
+   "signal": "Lab alumni news",
+   "catches": 4,
+   "also": 0,
+   "note": "Reports that researchers left OpenAI, Anthropic, DeepMind or NVIDIA to start something. Leaks came 3 to 8 months before the rounds."
+  },
+  {
+   "signal": "SEC funding filings",
+   "catches": 1,
+   "also": 2,
+   "note": "Caught Arrakis 93 days early. Paradev's filing came 73 days early (already caught by GitHub), and an investor vehicle for Comp AI came 23 days early. Most of these companies never filed, or filed late."
+  },
+  {
+   "signal": "Website traffic rank",
+   "catches": 0,
+   "also": 0,
+   "note": "Added for live use. It could not be tested here, because old traffic lists could not be downloaded in this check."
+  }
+ ],
+ "dropped": [
+  {
+   "signal": "Job boards",
+   "note": "Only Ghost had a job board up 30+ days early, and there is no free way to find new boards. Kept only as a deep-dive check."
+  },
+  {
+   "signal": "Domain registration dates",
+   "note": "Mirendil and Applied Compute registered domains months early, but no free source lists new registrations."
+  }
+ ],
+ "cases": [
+  {
+   "name": "Pangram",
+   "outcome": "$50M Series A led by a16z",
+   "outcomeDate": "2026-12-03",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2025-06-24",
+    "text": "$4M seed reported by Reuters",
+    "url": "https://www.reuters.com/business/media-telecom/former-tesla-google-engineers-raise-4-million-ai-text-detection-startup-pangram-2025-06-24/"
+   },
+   "note": ""
+  },
+  {
+   "name": "Kernel",
+   "outcome": "$60M Series B led by Lightspeed at a $600M valuation",
+   "outcomeDate": "2026-12-01",
+   "before": {
+    "signal": "Accelerator batch",
+    "date": "2025-07-22",
+    "text": "YC S25 company, product on HN",
+    "url": "https://ycombinator.com/companies/kernel"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "ArchAstro",
+   "outcome": "Acquired by Stripe (founded Jan 2026, $6.2M pre-seed)",
+   "outcomeDate": "2026-11-30",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2026-06-15",
+    "text": "$6.2M pre-seed (approximate date)",
+    "url": "https://www.thesaasnews.com/news/archastro-raises-6-2m-pre-seed/"
+   },
+   "note": ""
+  },
+  {
+   "name": "Embo",
+   "outcome": "$110M seed led by a16z (Khosla, DST, NVentures)",
+   "outcomeDate": "2026-11-23",
+   "before": null,
+   "added": {
+    "signal": "Lab alumni news",
+    "date": "2026-03-04",
+    "text": "Report: ex-DeepMind Danijar Hafner raising $100M+ for a new startup",
+    "url": "https://www.techmeme.com/260304/p37"
+   },
+   "note": ""
+  },
+  {
+   "name": "Unsiloed AI",
+   "outcome": "$7.5M seed led by Felicis",
+   "outcomeDate": "2026-11-18",
+   "before": {
+    "signal": "Accelerator batch",
+    "date": "2025-12-12",
+    "text": "YC F25 batch, open-source chunker on GitHub",
+    "url": "https://www.ycombinator.com/companies/unsiloed-ai"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Bay",
+   "outcome": "$37M Series A led by Battery (plus earlier undisclosed $13M seed)",
+   "outcomeDate": "2026-11-10",
+   "before": null,
+   "added": null,
+   "note": "Nothing public before launch."
+  },
+  {
+   "name": "Conductor",
+   "outcome": "Acquired by Meta",
+   "outcomeDate": "2026-11-04",
+   "before": {
+    "signal": "Accelerator batch",
+    "date": "2024-08-09",
+    "text": "YC S24 and an open-source code editor on HN",
+    "url": "https://www.conductor.build/blog/series-a"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "42AI",
+   "outcome": "Out of stealth with $62.5M seed (mostly founders + Infinity Group)",
+   "outcomeDate": "2026-11-02",
+   "before": null,
+   "added": null,
+   "note": "Only an Israeli startup directory listing."
+  },
+  {
+   "name": "Applied Compute",
+   "outcome": "$100M run-rate under 18 months after founding (with a $350M round at $3.25B); then acquired by Palo Alto Networks for $4.5B on 2026-11-18",
+   "outcomeDate": "2026-11-02",
+   "before": null,
+   "added": {
+    "signal": "Lab alumni news",
+    "date": "2025-06-27",
+    "text": "Ex-OpenAI team raises $20M seed",
+    "url": "https://www.upstartsmedia.com/p/ex-openai-applied-compute-raises-20m"
+   },
+   "note": ""
+  },
+  {
+   "name": "Paradev",
+   "outcome": "$11.5M seed led by USV",
+   "outcomeDate": "2026-10-26",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2026-06-01",
+    "text": "Open-source repo and YC Demo Day",
+    "url": "https://paradev.com/blog/superset-is-now-paradev"
+   },
+   "added": null,
+   "note": "Also: its Form D (as Superset Inc.) was public 73 days before the seed announcement."
+  },
+  {
+   "name": "Dream Labs",
+   "outcome": "$90M seed (B Capital, Kindred)",
+   "outcomeDate": "2026-10-19",
+   "before": null,
+   "added": {
+    "signal": "Lab alumni news",
+    "date": "2026-04-28",
+    "text": "Ex-NVIDIA researcher launches Dream Labs, raising tens of millions",
+    "url": "https://neuronfeed.com/news/ex-nvidia-robotics-researcher-joel-jang-launches-world-models-startup-dream-labs"
+   },
+   "note": ""
+  },
+  {
+   "name": "Minicor",
+   "outcome": "$3.8M seed led by IA Ventures",
+   "outcomeDate": "2026-10-14",
+   "before": {
+    "signal": "Launch post",
+    "date": "2026-05-26",
+    "text": "Launch HN (YC P26)",
+    "url": "https://www.ycombinator.com/companies/minicor"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "LightSprint",
+   "outcome": "$6.1M seed led by 645 Ventures",
+   "outcomeDate": "2026-10-13",
+   "before": {
+    "signal": "Accelerator batch",
+    "date": "2026-06-18",
+    "text": "YC Spring 2026 batch",
+    "url": "https://lightsprint.ai/blog/lightsprint-raises-6-1m"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Causa Prima",
+   "outcome": "$20M seed led by Base10",
+   "outcomeDate": "2026-10-13",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2026-06-16",
+    "text": "$10M pre-seed led by Creandum",
+    "url": "https://www.munich-startup.de/en/news/causa-prima-launches-with-e8-5-million-pre-seed-funding"
+   },
+   "note": ""
+  },
+  {
+   "name": "Hone",
+   "outcome": "$60M seed (Benchmark, Index) at a $285M valuation",
+   "outcomeDate": "2026-10-08",
+   "before": null,
+   "added": null,
+   "note": "True stealth launch. Nothing public before the announcement."
+  },
+  {
+   "name": "Catalyst",
+   "outcome": "$30M seed led by Sequoia",
+   "outcomeDate": "2026-10-08",
+   "before": null,
+   "added": null,
+   "note": "Nothing public before launch."
+  },
+  {
+   "name": "Ghost",
+   "outcome": "$11M seed led by a16z",
+   "outcomeDate": "2026-10-05",
+   "before": null,
+   "added": null,
+   "note": "Its job board went live in February, but there is no free way to find new job boards."
+  },
+  {
+   "name": "Halluminate",
+   "outcome": "$30M Series A led by Oak HC/FT; mid-eight-figure run rate; profitable",
+   "outcomeDate": "2026-10-01",
+   "before": {
+    "signal": "Launch post",
+    "date": "2025-08-11",
+    "text": "Launch HN (YC S25), 70 points",
+    "url": "https://github.com/Halluminate/WebBench"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Inferize",
+   "outcome": "Acquired by Nebius at 10 months old (terms undisclosed, estimated $100-150M)",
+   "outcomeDate": "2026-10-01",
+   "before": null,
+   "added": null,
+   "note": "Only a small HN blog post (8 points)."
+  },
+  {
+   "name": "Comp AI",
+   "outcome": "$34M Series A (Roo Capital, Grand Ventures)",
+   "outcomeDate": "2026-09-17",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2025-04-04",
+    "text": "Open-source alternative to Vanta and Drata, Show HN",
+    "url": "https://trycomp.ai"
+   },
+   "added": null,
+   "note": "Also: an investor vehicle named after it filed a Form D 23 days before the Series A."
+  },
+  {
+   "name": "TypeSafe",
+   "outcome": "Out of stealth with $40M seed (DCVC); its Jev model then went viral (WSJ 2026-10-04)",
+   "outcomeDate": "2026-09-16",
+   "before": null,
+   "added": null,
+   "note": "Nothing public before launch."
+  },
+  {
+   "name": "Noetive",
+   "outcome": "Out of stealth with $41M seed (Eclipse led)",
+   "outcomeDate": "2026-09-16",
+   "before": null,
+   "added": null,
+   "note": "Its Form D was filed 11 weeks after launch."
+  },
+  {
+   "name": "Expanse",
+   "outcome": "$5.3M seed led by Crane",
+   "outcomeDate": "2026-09-16",
+   "before": {
+    "signal": "Launch post",
+    "date": "2026-06-01",
+    "text": "Launch HN (YC P26)",
+    "url": "https://www.ycombinator.com/companies/expanse"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Mechanize",
+   "outcome": "Acquired by Google (team to DeepMind) for more than $1.5B",
+   "outcomeDate": "2026-09-13",
+   "before": {
+    "signal": "Small teams hiring",
+    "date": "2025-05-01",
+    "text": "HN \"Who is hiring\" post",
+    "url": "https://www.mechanize.work/"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Herdr",
+   "outcome": "$6M seed led by Bessemer",
+   "outcomeDate": "2026-09-08",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2026-07-02",
+    "text": "HN front page with 404 points; 25K GitHub stars",
+    "url": "https://herdr.dev/"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "AIR",
+   "outcome": "$50M across two seeds (Sequoia, Greenoaks)",
+   "outcomeDate": "2026-09-01",
+   "before": null,
+   "added": null,
+   "note": "Research releases, date not confirmed."
+  },
+  {
+   "name": "Keenable",
+   "outcome": "Out of stealth with $26M seed (Accel; Conviction)",
+   "outcomeDate": "2026-08-25",
+   "before": null,
+   "added": null,
+   "note": "Job posts went up 6 days before launch; its investor vehicle filed after."
+  },
+  {
+   "name": "Hypercubic",
+   "outcome": "$5.3M seed led by CIV",
+   "outcomeDate": "2026-08-18",
+   "before": {
+    "signal": "Launch post",
+    "date": "2025-11-10",
+    "text": "Launch HN (YC F25)",
+    "url": "https://www.ycombinator.com/companies/hypercubic"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "fonio.ai",
+   "outcome": "$10M ARR less than a year after switching on subscriptions",
+   "outcomeDate": "2026-08-11",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2026-06-09",
+    "text": "$17M seed led by 20VC",
+    "url": "https://tech.eu/2026/06/09/led-by-20vc-fonioai-raises-17m-for-omnichannel-ai-platform/"
+   },
+   "note": ""
+  },
+  {
+   "name": "Mind Lab",
+   "outcome": "about $10M ARR reported",
+   "outcomeDate": "2026-08-03",
+   "before": null,
+   "added": null,
+   "note": "Its parent company raised under another name, so the round would not link to it."
+  },
+  {
+   "name": "Fish Audio",
+   "outcome": "$52M seed (Coreline, Capital Today); $21M ARR",
+   "outcomeDate": "2026-07-28",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2024-05-13",
+    "text": "Fish Speech open-source model on GitHub and Hugging Face",
+    "url": "https://github.com/fishaudio"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Enigma",
+   "outcome": "Out of stealth with $71M seed (Index Ventures, Ribbit; Conviction)",
+   "outcomeDate": "2026-07-27",
+   "before": {
+    "signal": "Model and dataset usage",
+    "date": "2025-05-15",
+    "text": "Open world model released on Hugging Face",
+    "url": "https://technews.tw/2025/05/15/the-first-ai-multiplayer-game-multiverse/"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Paper",
+   "outcome": "$34M Series A (Accel, ICONIQ)",
+   "outcomeDate": "2026-07-22",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2025-02-25",
+    "text": "$4.2M seed led by Accel",
+    "url": "https://paper.design/blog/seed"
+   },
+   "note": ""
+  },
+  {
+   "name": "Arrakis",
+   "outcome": "Out of stealth with $38M ($7.5M seed led by Accel + $30M Series A led by Blossom), $140M post",
+   "outcomeDate": "2026-07-22",
+   "before": null,
+   "added": {
+    "signal": "SEC funding filings",
+    "date": "2026-04-20",
+    "text": "Arrakis Corp filed a Form D: $7.33M from 28 investors, 93 days before it came out of stealth",
+    "url": "https://efts.sec.gov/LATEST/search-index?q=%22Arrakis%20Corp%22&forms=D"
+   },
+   "note": ""
+  },
+  {
+   "name": "SkyPilot",
+   "outcome": "$20M seed led by Lux; out of stealth",
+   "outcomeDate": "2026-07-21",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2022-12-12",
+    "text": "Berkeley open-source project, 10K+ GitHub stars",
+    "url": "https://www.datanami.com/2022/12/12/uc-berkeley-launches-skypilot-to-help-navigate-soaring-cloud-costs/"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Infinity",
+   "outcome": "$15M seed at a $100M valuation (Touring Capital, Principal VC)",
+   "outcomeDate": "2026-07-20",
+   "before": null,
+   "added": null,
+   "note": "Its early sign was a technical blog post on HN (62 points), which no source reads."
+  },
+  {
+   "name": "Neo",
+   "outcome": "Out of stealth with $100M seed + Series A (a16z, Bessemer)",
+   "outcomeDate": "2026-07-20",
+   "before": null,
+   "added": null,
+   "note": "About 24 job posts went up the night before launch."
+  },
+  {
+   "name": "Gradium",
+   "outcome": "seed extended to $100M (Nvidia joins)",
+   "outcomeDate": "2026-07-09",
+   "before": null,
+   "added": {
+    "signal": "First rounds in the news",
+    "date": "2025-12-02",
+    "text": "$70M seed out of stealth",
+    "url": "https://techcrunch.com/2025/12/02/paris-based-ai-voice-startup-gradium-nabs-70m-seed"
+   },
+   "note": ""
+  },
+  {
+   "name": "Bespoke Labs",
+   "outcome": "$40M seed + Series A (Series A $31.3M led by Wing; seed $8.25M led by 8VC)",
+   "outcomeDate": "2026-07-06",
+   "before": {
+    "signal": "Model and dataset usage",
+    "date": "2024-07-30",
+    "text": "Hugging Face datasets and models with heavy downloads",
+    "url": "https://huggingface.co/bespokelabs"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Arena",
+   "outcome": "$100M annualized revenue eight months after commercial launch",
+   "outcomeDate": "2026-06-29",
+   "before": {
+    "signal": "Open-source breakout",
+    "date": "2025-05-21",
+    "text": "Academic project with a huge open-source following",
+    "url": "https://www.bloomberg.com/news/articles/2025-05-21/lmarena-goes-from-academic-project-to-600-million-startup"
+   },
+   "added": null,
+   "note": ""
+  },
+  {
+   "name": "Sail",
+   "outcome": "Out of stealth with $80M seed + Series A at $450M (Kleiner Perkins led; Sequoia, Redpoint, Theory)",
+   "outcomeDate": "2026-06-25",
+   "before": null,
+   "added": null,
+   "note": "Only a live product site; no public record of when traffic started."
+  },
+  {
+   "name": "Mirendil",
+   "outcome": "$200M seed at $1B valuation (a16z, Kleiner Perkins, Nvidia); later $1B Series A (2026-11-12)",
+   "outcomeDate": "2026-06-24",
+   "before": null,
+   "added": {
+    "signal": "Lab alumni news",
+    "date": "2026-03-18",
+    "text": "Ex-Anthropic researchers launch Mirendil, target $175M at $1B",
+    "url": "https://techstartups.com/2026/03/18/ex-anthropic-researchers-launch-mirendil-target-175m-at-1b-valuation-for-ai-powered-scientific-discovery/"
+   },
+   "note": ""
+  },
+  {
+   "name": "Ploy",
+   "outcome": "Out of stealth with $27M seed (First Round + YC co-led); founder ex-Webflow cofounder/CTO",
+   "outcomeDate": "2026-06-17",
+   "before": null,
+   "added": null,
+   "note": "Its Form D became public 7 days after the launch."
+  }
+ ],
+ "caveat": "This is a reconstruction from public records, not a replay of the radar's code on old data, so it measures whether the trace was there, not whether the radar ranked it highly. The sample is small (43) and the same list was used to choose the new signals, so the true gain on future winners will likely be lower. Precision (how many flagged companies turn out to be winners) can't be measured from this list; the Breakouts tab measures it live from now on."
+}
