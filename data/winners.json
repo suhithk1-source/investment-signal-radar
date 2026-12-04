@@ -28,7 +28,7 @@
    "signal": "Website traffic rank",
    "catches": 0,
    "also": 0,
-   "note": "Added for live use. It could not be tested here, because old traffic lists could not be downloaded in this check."
+   "note": "Runs in the daily update. It could not be tested on past data, because old traffic lists could not be downloaded."
   }
  ],
  "dropped": [
@@ -527,5 +527,5 @@
    "note": "Its Form D became public 7 days after the launch."
   }
  ],
- "caveat": "This is a reconstruction from public records, not a replay of the radar's code on old data, so it measures whether the trace was there, not whether the radar ranked it highly. The sample is small (43) and the same list was used to choose the new signals, so the true gain on future winners will likely be lower. Precision (how many flagged companies turn out to be winners) can't be measured from this list; the Breakouts tab measures it live from now on."
+ "caveat": "This is a reconstruction from public records, not a replay of the radar's code on old data, so it measures whether the trace was there, not whether the radar ranked it highly. The sample is small (43) and the same list was used to choose four of the sources, so the true gain on future winners will likely be lower. Precision (how many flagged companies turn out to be winners) can't be measured from this list; the Breakouts tab measures it live from now on."
 }

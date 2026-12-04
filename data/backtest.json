@@ -318,14 +318,14 @@
  ],
  "lessons": [
   "Strongest on companies developers actually use. In the strict replay, the June radar flagged 4 of the 13 startups with a public product or code, and 0 of the 8 that came out of stealth with the round.",
-  "Most winners left some trace. 17 of 43 had one in the original sources at least 30 days early, but it was often too weak to stand out, like a YC listing or a small repo. A trace being there is not the same as the radar ranking it high.",
-  "Stealth winners show up in news and filings, not code. Four new sources (first rounds in the news, lab alumni news, SEC funding filings, website traffic rank) raise the traces to 28 of 43. They were picked from the same list, so expect less on future winners.",
+  "Most winners left some trace. 28 of 43 had one at least 30 days early in a source the radar reads, but it was often too weak to stand out, like a YC listing or a small repo. A trace being there is not the same as the radar ranking it high.",
+  "Stealth winners show up in news and filings, not code, which is why the radar reads first rounds in the news, lab alumni news, SEC funding filings and website traffic rank. Those four were chosen using this same list, so expect less on future winners.",
   "Agreement between sources was the best tell: of the two June 4 companies with two kinds of evidence, Paradev went on to raise from Union Square Ventures. The other, Rudus, had no round found.",
   "Herdr's breakout posts were ordinary front page stories, not Show HN. The Hacker News source now also counts front page posts about a product that link to its own site or repo.",
   "YC companies usually raise after Demo Day anyway, and 4 of the 6 forward hits were YC. A YC listing alone counts for little.",
-  "15 of 43 left nothing public in time. Two more kinds of trace exist (new job boards, domain registrations), but there is no free way to watch them, so they are not added."
+  "15 of 43 left nothing public in time. Two more kinds of trace exist (new job boards, domain registrations), but there is no free way to watch them, so the radar does not use them."
  ],
- "caveat": "Caveats: the samples are small and every list came from public searches, so none is complete. Test 1 is a reconstruction from public records, not a replay of the code, and the same list was used to choose the new signals. GitHub stars and Hugging Face likes are today's counts, which flatters older signals. Lead times run from the first signal to the public announcement, and a round often closes weeks before it's announced. Only Test 3 measures precision, and only for the original sources. The Breakouts tab now measures the hit rate live, starting Dec 4, 2026.",
+ "caveat": "Caveats: the samples are small and every list came from public searches, so none is complete. Test 1 is a reconstruction from public records, not a replay of the code, and the same list was used to choose four of the sources. GitHub stars and Hugging Face likes are today's counts, which flatters older signals. Lead times run from the first signal to the public announcement, and a round often closes weeks before it's announced. Only Test 3 measures precision, using the sources that existed on June 4. The Breakouts tab now measures the hit rate live, starting Dec 4, 2026.",
  "tests": [
   {
    "name": "Test 1. Working backwards from 43 winners",

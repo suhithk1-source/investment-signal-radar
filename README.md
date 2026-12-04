@@ -26,7 +26,7 @@ Live site: https://suhithk1-source.github.io/investment-signal-radar/
 
 ## Backtest in one paragraph
 
-Working backwards from 43 AI startups that blew up between June and December 2026, 28 left a trace at least 30 days before the news in a source the radar reads now (17 with the original sources). A trace being there is not the same as the radar ranking it high: in a strict replay of the June radar on 21 of them, it would have flagged 4 at least 30 days early, a median of 60 days ahead. Of 28 companies the radar picked on June 4, 6 raised, sold or reported big revenue by December. The samples are small, and the new sources were chosen from the same 43 winners, so expect less on future winners. From Dec 4, 2026 the Breakouts tab measures the hit rate live.
+Working backwards from 43 AI startups that blew up between June and December 2026, 28 left a trace at least 30 days before the news in a source the radar reads. A trace being there is not the same as the radar ranking it high: in a strict replay of the June radar on 21 of them, it would have flagged 4 at least 30 days early, a median of 60 days ahead. Of 28 companies the radar picked on June 4, 6 raised, sold or reported big revenue by December. The samples are small, and four of the sources were chosen using the same 43 winners, so expect less on future winners. From Dec 4, 2026 the Breakouts tab measures the hit rate live.
 
 ## Optional settings
 

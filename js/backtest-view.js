@@ -10,15 +10,15 @@
   function winnersPart(w, title) {
     if (!w || !w.cases) return "";
     return "<h2>" + esc(title || "Working backwards from " + w.total + " winners") + "</h2>" +
-      '<div class="card"><h3>What each new signal adds</h3><table><thead><tr><th>Signal</th><th>Winners it adds</th><th>Notes</th></tr></thead><tbody>' +
+      '<div class="card"><h3>What the news and filings sources add</h3><table><thead><tr><th>Signal</th><th>Winners it catches</th><th>Notes</th></tr></thead><tbody>' +
         w.signals.map((s) => "<tr><td><b>" + esc(s.signal) + "</b></td><td>" + s.catches + '</td><td class="small">' + esc(s.note) + "</td></tr>").join("") +
-        (w.dropped || []).map((s) => "<tr><td><b>" + esc(s.signal) + '</b> <span class="badge">Not added</span></td><td>–</td><td class="small">' + esc(s.note) + "</td></tr>").join("") +
+        (w.dropped || []).map((s) => "<tr><td><b>" + esc(s.signal) + '</b> <span class="badge">Not used</span></td><td>–</td><td class="small">' + esc(s.note) + "</td></tr>").join("") +
       "</tbody></table></div>" +
       '<div class="card"><h3>Every winner, and its earliest sign</h3><table><thead><tr><th>Company</th><th>What happened</th><th>Earliest sign the radar can see</th></tr></thead><tbody>' +
         w.cases.map((c) => {
           const s = c.before || c.added;
           return "<tr><td><b>" + esc(c.name) + '</b></td><td class="small">' + esc(c.outcomeDate + ": " + c.outcome) + '</td><td class="small">' +
-            (s ? '<span class="' + (c.before ? "hit" : "acc-t") + '">' + esc(s.signal) + (c.before ? "" : " (new)") + "</span> " + link(s.url, s.date + ": " + s.text) : '<span class="miss">Missed</span>') +
+            (s ? '<span class="' + (c.before ? "hit" : "acc-t") + '">' + esc(s.signal) + "" + "</span> " + link(s.url, s.date + ": " + s.text) : '<span class="miss">Missed</span>') +
             (c.note ? '<div class="muted">' + esc(c.note) + "</div>" : "") + "</td></tr>";
         }).join("") +
       "</tbody></table></div>";
@@ -34,15 +34,15 @@
     const today = (c) => {
       const x = wBy[key(c.name)];
       if (!x) return "";
-      if (x.added) return '<span class="acc-t">Seen by a new source:</span> ' + esc(x.added.signal.toLowerCase());
-      if (x.before) return '<span class="muted">A trace was in the original sources, but too weak or too old to flag</span>';
+      if (x.added) return '<span class="acc-t">Caught by:</span> ' + esc(x.added.signal.toLowerCase());
+      if (x.before) return '<span class="muted">A trace was there, but too weak or too old to flag</span>';
       return '<span class="miss">Still missed</span>';
     };
     const tests = bt.tests || [];
     el.innerHTML =
       '<p class="lead">' + esc(bt.question) + "</p>" +
       '<div class="bt-sum">' +
-        (w ? card(w.after + " of " + w.total, "winners left a trace 30+ days early in a source the radar reads now (" + w.before + " with the original sources)") : "") +
+        (w ? card(w.after + " of " + w.total, "winners left a trace 30+ days early in a source the radar reads") : "") +
         card(hits.length + " of " + bt.cases.length, "winners the June radar would actually have flagged 30+ days early, a median of " + (bt.medianLeadDays != null ? bt.medianLeadDays + " days" : "–") + " ahead") +
         card(esc(bt.flaggedPrecision || "–"), esc(bt.flaggedPrecisionLabel || "")) +
         (w ? card(w.total - w.after + " of " + w.total, "winners left no public trace in time") : "") +
