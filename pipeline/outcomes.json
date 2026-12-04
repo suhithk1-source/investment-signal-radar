@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Herdr",
+  "date": "2026-09-08",
+  "what": "$6M seed led by Bessemer",
+  "url": "https://herdr.dev/blog/herdr-raised-a-seed/"
+ },
+ {
+  "name": "Fish Audio",
+  "date": "2026-07-28",
+  "what": "$52M seed, $21M annual revenue",
+  "url": "https://techcrunch.com/2026/07/28/fish-audio-raises-50m-seed-to-build-ai-voice-models-for-creators-and-enterprises/"
+ },
+ {
+  "name": "Comp AI",
+  "date": "2026-09-17",
+  "what": "$34M Series A",
+  "url": "https://techcrunch.com/2026/09/17/comp-ai-sets-eyes-on-a-continiously-agentic-future-for-security-and-complaince/"
+ },
+ {
+  "name": "Kernel",
+  "date": "2026-12-01",
+  "what": "$60M Series B at $600M",
+  "url": "https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers"
+ },
+ {
+  "name": "LightSprint",
+  "date": "2026-10-13",
+  "what": "$6.1M seed",
+  "url": "https://lightsprint.ai/blog/lightsprint-raises-6-1m"
+ },
+ {
+  "name": "Halluminate",
+  "date": "2026-10-01",
+  "what": "$30M Series A",
+  "url": "https://fortune.com/2026/10/01/halluminate-raises-30-million-series-a-oakhc-ft/"
+ },
+ {
+  "name": "SkyPilot",
+  "date": "2026-07-21",
+  "what": "$20M seed led by Lux",
+  "url": "https://fortune.com/2026/07/21/skypilot-from-databricks-cofounder-raises-20m-to-be-the-switzerland-of-ai-compute/"
+ },
+ {
+  "name": "Gradium",
+  "date": "2026-07-09",
+  "what": "Seed extended to $100M, Nvidia joins",
+  "url": "https://techcrunch.com/2026/07/09/paris-based-ai-voice-startup-gradium-raises-100m-seed-backed-by-nvidia/"
+ },
+ {
+  "name": "Bespoke Labs",
+  "date": "2026-07-06",
+  "what": "$40M seed and Series A",
+  "url": "https://bespokelabs.ai/blog/bespoke-labs-raises-40m-to-build-environments-that-enable-reliable-agents"
+ },
+ {
+  "name": "Paper",
+  "date": "2026-07-22",
+  "what": "$34M Series A",
+  "url": "https://paper.design/blog/series-a"
+ },
+ {
+  "name": "Pangram",
+  "date": "2026-12-03",
+  "what": "$50M Series A led by a16z",
+  "url": "https://finance.yahoo.com/technology/ai/articles/pangram-raises-50-million-series-150000099.html"
+ },
+ {
+  "name": "Infinity",
+  "date": "2026-07-20",
+  "what": "$15M seed at $100M",
+  "url": "https://techcrunch.com/2026/07/20/inference-startup-infinity-raises-15m-from-touring-capital-openai-and-athropic-researchers/"
+ },
+ {
+  "name": "Unsiloed AI",
+  "date": "2026-11-18",
+  "what": "$7.5M seed led by Felicis",
+  "url": "https://techcrunch.com/2026/11/18/felicis-leads-7-5m-bet-on-unsiloed-ai-to-make-enterprise-documents-usable-by-ai-agents/"
+ },
+ {
+  "name": "Dream Labs",
+  "date": "2026-10-19",
+  "what": "$90M seed",
+  "url": "https://theaiinsider.tech/2026/10/19/dream-labs-raises-90m-in-seed-funding-to-build-foundation-models-for-any-robot/"
+ },
+ {
+  "name": "Embo",
+  "date": "2026-11-23",
+  "what": "$110M seed led by a16z",
+  "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/"
+ },
+ {
+  "name": "Hone",
+  "date": "2026-10-08",
+  "what": "$60M seed at $285M",
+  "url": "https://cryptobriefing.com/hone-ai-agents-60-million-seed/"
+ },
+ {
+  "name": "AIR",
+  "date": "2026-09-01",
+  "what": "$50M across two seeds",
+  "url": "https://techcrunch.com/2026/09/01/air-raises-50m-to-help-companies-vet-the-skills-and-add-ons-ai-agents-use/"
+ },
+ {
+  "name": "Bay",
+  "date": "2026-11-10",
+  "what": "$37M Series A",
+  "url": "https://www.unite.ai/bay-raises-37m-series-a-to-scale-enterprise-ai-agent-security/"
+ },
+ {
+  "name": "Causa Prima",
+  "date": "2026-10-13",
+  "what": "$20M seed led by Base10",
+  "url": "https://fortune.com/2026/10/13/startup-causa-prima-20-million-billing-disputes-ai-agents/"
+ },
+ {
+  "name": "Catalyst",
+  "date": "2026-10-08",
+  "what": "Seed led by Sequoia",
+  "url": "https://sequoiacap.com/article/partnering-with-catalyst-turning-ideas-into-trades"
+ },
+ {
+  "name": "Ghost",
+  "date": "2026-10-05",
+  "what": "$11M round led by a16z",
+  "url": "https://siliconangle.com/2026/10/05/ai-agent-hardware-startup-ghost-led-by-its-19-year-old-founder-raises-11m/"
+ },
+ {
+  "name": "Paradev (was Superset)",
+  "date": "2026-10-26",
+  "what": "$11.5M seed led by Union Square Ventures; company says hundreds of thousands of developers have used it",
+  "url": "https://paradev.com/blog/superset-is-now-paradev"
+ },
+ {
+  "name": "Conductor",
+  "date": "2026-11-04",
+  "what": "Acquired by Meta",
+  "url": "https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/"
+ },
+ {
+  "name": "Minicor",
+  "date": "2026-10-14",
+  "what": "$3.8M seed led by IA Ventures (date from a news aggregator)",
+  "url": "https://www.startupresearcher.com/news/minicor-raises-usd3-8-million-seed-round-led-by-ia-ventures"
+ },
+ {
+  "name": "Expanse",
+  "date": "2026-09-16",
+  "what": "$5.3M seed led by Crane Venture Partners",
+  "url": "https://www.techdogs.com/tech-news/globe-newswire/expanse-raises-53-million-to-eliminate-guesswork-from-ai-computing"
+ },
+ {
+  "name": "Hypercubic",
+  "date": "2026-08-18",
+  "what": "$5.3M seed led by CIV",
+  "url": "https://www.hypercubic.ai/insights/hypercubic-raises-usd5-3m-to-build-the-future-of-mainframe-modernization"
+ },
+ {
+  "name": "Mind Lab",
+  "date": "2026-08-03",
+  "what": "Reported about $10M annual revenue two weeks after its first paid product",
+  "url": "https://kr-asia.com/mind-lab-puts-continual-learning-to-the-test-with-macaron-v1"
+ }
+]
