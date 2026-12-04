@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Radar</title>
+<meta name="description" content="Find breakout AI companies early, from live public data on usage, momentum, talent and research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%232f6fed' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232f6fed' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%232f6fed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/></svg>
+      <div><div class="brand-n">Signal Radar</div><div class="brand-t">Breakout AI companies, found early from live public data</div></div>
+    </div>
+    <div class="statusbar"><span id="status-text">Starting…</span><button id="rescan" class="btn small">Rescan now</button></div>
+  </div>
+  <nav class="wrap">
+    <a href="#radar">Radar</a><a href="#sources">Sources</a><a href="#dive">Deep dive</a><a href="#people">People</a><a href="#watch">Watchlist <span id="watch-count"></span></a><a href="#backtest">Backtest</a><a href="#method">Method</a><a href="#settings">Settings</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- RADAR -->
+<section id="tab-radar" class="tab">
+  <div class="intro">
+    <p>Every company here was picked up from live public data in the last few minutes. The score blends <b>usage</b> (installs, downloads, stars), <b>momentum</b>, <b>talent</b> (people from top labs), <b>research</b> and <b>validation</b>. The same company is matched across sources, so a startup that shows up in several kinds of evidence rises to the top. Open any row to see every data point, where it came from, and how the score was built.</p>
+  </div>
+  <div id="highlights" class="highlights"></div>
+  <div class="filters card">
+    <input id="f-q" type="search" placeholder="Search names, descriptions, topics" aria-label="Search">
+    <div id="f-cats" class="cats"></div>
+    <div class="frow">
+      <label><input type="checkbox" id="f-usage"> Has usage evidence</label>
+      <label><input type="checkbox" id="f-multi"> 2+ kinds of evidence</label>
+      <label><input type="checkbox" id="f-people"> Include people</label>
+      <label><input type="checkbox" id="f-known"> Include known companies and big labs</label>
+      <label class="minl">Min score <input type="range" id="f-min" min="0" max="80" step="5"> <b id="f-min-v"></b></label>
+      <label>Sort <select id="f-sort"><option value="score">Score</option><option value="usage">Usage evidence</option><option value="corroborated">Most kinds of evidence</option><option value="rising">Rising fastest</option><option value="newest">Newest</option></select></label>
+      <button id="export-csv" class="btn small ghost">Export CSV</button>
+    </div>
+  </div>
+  <div class="list-h"><span id="radar-count" class="muted"></span></div>
+  <div id="radar-list"></div>
+</section>
+
+<!-- SOURCES -->
+<section id="tab-sources" class="tab">
+  <h1>Sources</h1>
+  <p class="lead">Each source is a free public API that this page asks directly, every time it loads. Nothing is copied by hand except the People list, which links every entry to its article. If a source is down or blocks browser requests, the page says so and falls back to the last daily snapshot when one exists.</p>
+  <div id="sources-list" class="grid2"></div>
+</section>
+
+<!-- DEEP DIVE -->
+<section id="tab-dive" class="tab">
+  <h1>Deep dive</h1>
+  <p class="lead">Type a company name, website, GitHub link, Hugging Face link or npm package. The page pulls second-step data that a quick look would miss: how many stars arrived in the last 7 days (from star timestamps), whether commits are speeding up, where the top contributors used to work, a year of package installs, open roles by type on public job boards, mentions by month, and how old the domain is. Every line links to its source.</p>
+  <form id="dive-form" class="card dive-form"><input id="dive-input" placeholder="e.g. tufalabs.ai, github.com/some-org, @scope/package" aria-label="Company to look up"><button class="btn">Look up</button></form>
+  <div id="dive-out"></div>
+</section>
+
+<!-- PEOPLE -->
+<section id="tab-people" class="tab">
+  <h1>People</h1>
+  <p class="lead">Founders matter most at the earliest stage. This tab tracks researchers who left top labs, recent award winners, builders whose public profiles say ex-lab and founder, and hiring posts or launches that name a top lab.</p>
+  <div class="grid2">
+    <div class="card"><h3>Left a top lab to build</h3><div id="people-departures"></div><p class="muted small">Edit this list in Settings as news comes in.</p></div>
+    <div class="card"><h3>Recent award and competition winners</h3><div id="people-awards"></div></div>
+    <div class="card"><h3>Lab alumni building, from GitHub profiles (live)</h3><div id="people-alumni"></div></div>
+    <div class="card"><h3>Hiring posts and launches that name a top lab (live)</h3><div id="people-mentions"></div></div>
+  </div>
+</section>
+
+<!-- WATCHLIST -->
+<section id="tab-watch" class="tab">
+  <h1>Watchlist</h1>
+  <p class="lead">Companies you are tracking, with their score over time and your notes. Saved in this browser only.</p>
+  <div class="acts"><button id="watch-export" class="btn small ghost">Export watchlist and history</button><label class="btn small ghost file">Import<input id="watch-import" type="file" accept="application/json"></label></div>
+  <div id="watch-list" class="grid2"></div>
+</section>
+
+<!-- BACKTEST -->
+<section id="tab-backtest" class="tab">
+  <h1>Backtest</h1>
+  <div id="backtest-body"><p class="lead">Would these signals have found this year's breakout startups early? Results load from <code>data/backtest.json</code>.</p></div>
+</section>
+
+<!-- METHOD -->
+<section id="tab-method" class="tab">
+  <h1>Method</h1>
+  <div class="prose">
+    <h2>The idea</h2>
+    <p>The best early-stage companies leave public traces before they announce a round: developers start installing their package, a new GitHub organization gains followers, a model gets downloaded, a launch takes off on Hacker News, a team from a top lab starts hiring founding engineers. Each trace alone is noisy. Seen together, and tracked over time, they point to companies people are actually using.</p>
+
+    <h2>Step 1. Pull live data</h2>
+    <p>Each time the page opens it asks eleven sources directly (see Sources): GitHub repos and organizations, GitHub profiles, Hugging Face models, datasets and Spaces, npm downloads, Hacker News launches and hiring threads, Hugging Face daily papers, the YC directory, NSF grants, and a curated list of lab departures and awards. Results are kept for 30 minutes so reloading is fast, and the whole scan repeats every hour while the page is open.</p>
+
+    <h2>Step 2. Match the same company across sources</h2>
+    <p>A company appears under different names: a GitHub organization, a Hugging Face account, an npm scope, a website, a name in a hiring post. Items are linked when they share a website domain, an account name, or the same company name once suffixes like Inc, Labs or AI are removed. Linked items are merged into one company, which is what lets a hiring post, a package and a GitHub repo add up.</p>
+
+    <h2>Step 3. Score</h2>
+    <p>Each source gives a strength from 0 to 100 using log scales, so the 10th thousand stars counts less than the first. Strengths are weighted (adjustable in Settings) and combined so that independent signals stack: two medium signals beat one strong one. The result is squashed onto a 0 to 100 scale, so one strong source lands around 50 and only broad, corroborated evidence gets near 100. A company seen in different <i>kinds</i> of evidence (for example usage and talent) gets up to 25% more, because unrelated sources agreeing is the strongest sign. Fit with the thesis words adjusts the result by up to 15% either way. Big labs and companies that already raised large rounds are hidden by default so the list stays early.</p>
+
+    <h2>Step 4. Track over time</h2>
+    <p>Every scan saves a snapshot of each company's score and hard numbers (stars, installs, downloads). From those the page computes velocity (change per day, by least squares) and acceleration (whether the recent half of the history climbs faster than the earlier half). Companies whose installs or score are speeding up get an Accelerating badge. Snapshots build up in your browser on every visit, and the optional daily pipeline saves them for everyone (below).</p>
+
+    <h2>Step 5. Dig deeper on a company</h2>
+    <p>Deep dive goes two or three steps past the surface numbers: star timestamps instead of star totals, commit trend, the past employers of top contributors (a talent-magnet signal), open roles split into engineering, research and go-to-market (sales hiring usually means paying customers), a year of package installs, mentions by month, and domain age.</p>
+
+    <h2>Keeping it current</h2>
+    <p>The radar never shows stale data: every number is fetched live when you open the page, and the time of each pull is shown. Two optional upgrades make it stronger. First, a free GitHub token in Settings raises GitHub's limit from 60 to 5,000 requests an hour. Second, the daily pipeline in the project files runs the same code once a day on GitHub's servers, saves snapshots and deep data for the top companies, and publishes them with the site, so history and acceleration are there for every visitor from day one and sources that block browsers still show up.</p>
+
+    <h2>Limits worth knowing</h2>
+    <ul>
+      <li>Stars, downloads and points are proxies. Bots, re-uploads and one viral post can inflate them, which is why the score rewards agreement between different kinds of evidence.</li>
+      <li>Matching by name can occasionally merge two different companies with the same name. Open the row to check which accounts were linked.</li>
+      <li>Some sources (NSF, domain registries, the web archive, pypistats) may refuse requests from a browser. The page labels those clearly; the daily pipeline fills them in.</li>
+      <li>Revenue, retention and private usage are not public. This finds who to look at, not whether to invest.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" class="tab">
+  <h1>Settings</h1>
+  <p class="lead">Saved in this browser only.</p>
+  <div class="grid2">
+    <div class="card form">
+      <h3>Data</h3>
+      <label>GitHub token (optional, raises the limit to 5,000 requests an hour; create a fine-grained token with no permissions at github.com/settings/tokens)<input id="set-token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <label>Look back this many days<input id="set-window" type="number" min="14" max="365"></label>
+      <label>Reuse fetched data for (minutes)<input id="set-cache" type="number" min="0" max="1440"></label>
+      <label>Rescan while open every (minutes, 0 is off)<input id="set-refresh" type="number" min="0" max="1440"></label>
+      <h3>Signal weights</h3>
+      <div id="set-weights"></div>
+    </div>
+    <div class="card form">
+      <h3>Thesis words</h3>
+      <label>Companies that mention these rank higher (comma separated)<textarea id="set-thesis" rows="4"></textarea></label>
+      <label>Big labs and platforms to set aside<textarea id="set-big" rows="4"></textarea></label>
+      <label>Known companies to set aside<textarea id="set-famous" rows="4"></textarea></label>
+      <label>Lab departures (JSON)<textarea id="set-departures" rows="8" class="mono"></textarea></label>
+      <label>Award winners (JSON)<textarea id="set-awards" rows="6" class="mono"></textarea></label>
+    </div>
+  </div>
+  <div class="acts"><button id="set-save" class="btn">Save and rescan</button><button id="set-reset" class="btn ghost">Reset to defaults</button><button id="set-clear" class="btn ghost">Clear cached data</button><button id="set-wipe" class="btn ghost danger">Delete history and watchlist</button></div>
+</section>
+
+</main>
+<footer class="wrap foot">Data from GitHub, Hugging Face, npm, Hacker News, Y Combinator's public directory, the National Science Foundation and public reporting, pulled live in your browser.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/backtest-view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

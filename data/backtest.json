@@ -1,0 +1,328 @@
+{
+ "question": "Would this radar have found this year's breakout AI startups before the news? Two tests, using only data that existed at the time.",
+ "asOf": "Jun 4, 2026",
+ "medianLeadDays": 60,
+ "flaggedPrecision": "6 of 28",
+ "flaggedPrecisionLabel": "companies on the June 4 radar that raised, sold or reported big revenue by December",
+ "method": "Test 1 (backward): 21 early AI startups that raised a notable round or got major press between June 5 and December 3, 2026, checked one by one against the radar's sources, counting only data dated 30 or more days before the news. Test 2 (forward): the radar's point-in-time sources (Hacker News launches and hiring posts, Hugging Face papers, the YC directory, new GitHub repos) replayed as of June 4, 2026, which gave about 30 candidates; each was then searched for funding, acquisitions and traction press through December 3. Every row links to the dated source. Run it yourself with: node pipeline/backtest.mjs 2026-06-04",
+ "cases": [
+  {
+   "name": "Herdr",
+   "result": "hit",
+   "leadDays": 71,
+   "signals": [
+    {
+     "date": "2026-06-29",
+     "text": "Hacker News front page: agent multiplexer for the terminal, 166 points",
+     "url": "https://news.ycombinator.com/item?id=48714802"
+    },
+    {
+     "date": "2026-07-02",
+     "text": "Hacker News front page again, 404 points and 178 comments",
+     "url": "https://news.ycombinator.com/item?id=48756578"
+    },
+    {
+     "date": "2026-03-27",
+     "text": "New GitHub repo herdrdev/herdr, inside the radar's 120-day window",
+     "url": "https://github.com/herdrdev/herdr"
+    }
+   ],
+   "outcome": "$6M seed led by Bessemer",
+   "outcomeDate": "2026-09-08",
+   "outcomeUrl": "https://herdr.dev/blog/herdr-raised-a-seed/",
+   "why": "Caught by the GitHub source (new repo). The front-page stories were plain posts, not Show HN, so the radar now counts those too."
+  },
+  {
+   "name": "Fish Audio",
+   "result": "hit",
+   "leadDays": 141,
+   "signals": [
+    {
+     "date": "2026-03-09",
+     "text": "New Hugging Face model fishaudio/s2-pro (likes and downloads are today's counts)",
+     "url": "https://huggingface.co/fishaudio"
+    },
+    {
+     "date": "2023-10-10",
+     "text": "Open-source fish-speech repo, more than 31K stars by the round",
+     "url": "https://github.com/fishaudio/fish-speech"
+    }
+   ],
+   "outcome": "$52M seed, $21M annual revenue",
+   "outcomeDate": "2026-07-28",
+   "outcomeUrl": "https://techcrunch.com/2026/07/28/fish-audio-raises-50m-seed-to-build-ai-voice-models-for-creators-and-enterprises/",
+   "why": "Caught by the Hugging Face source. Already a well-known open-source project, so this is a usage signal more than a discovery."
+  },
+  {
+   "name": "Comp AI",
+   "result": "hit",
+   "leadDays": 48,
+   "signals": [
+    {
+     "date": "2026-07-31",
+     "text": "New GitHub repo trycompai/crm, later among Runa's fastest-growing open-source startups of Q3",
+     "url": "https://runacap.com/ross-index/q3-2026/"
+    }
+   ],
+   "outcome": "$34M Series A",
+   "outcomeDate": "2026-09-17",
+   "outcomeUrl": "https://techcrunch.com/2026/09/17/comp-ai-sets-eyes-on-a-continiously-agentic-future-for-security-and-complaince/",
+   "why": "Caught by the GitHub source. Star count before the round is unknown, so the 48 days is the most it could have been."
+  },
+  {
+   "name": "Kernel",
+   "result": "hit",
+   "leadDays": 30,
+   "signals": [
+    {
+     "date": "2026-05-31",
+     "text": "npm @onkernel/sdk: about 265K to 285K installs a month (April and May)",
+     "url": "https://api.npmjs.org/downloads/range/2026-04-01:2026-05-31/@onkernel/sdk"
+    },
+    {
+     "date": "2026-10-31",
+     "text": "npm @onkernel/sdk: 3.17M installs in October, about 12 times the spring level",
+     "url": "https://api.npmjs.org/downloads/range/2026-10-01:2026-11-30/@onkernel/sdk"
+    }
+   ],
+   "outcome": "$60M Series B at $600M",
+   "outcomeDate": "2026-12-01",
+   "outcomeUrl": "https://thenextweb.com/news/kernel-60m-series-b-lightspeed-ai-agent-browsers",
+   "why": "Caught by npm installs plus the Accelerating badge. Exactly when the surge began isn't known, so 30 days is the minimum."
+  },
+  {
+   "name": "LightSprint",
+   "result": "weak",
+   "outcome": "$6.1M seed",
+   "outcomeDate": "2026-10-13",
+   "outcomeUrl": "https://lightsprint.ai/blog/lightsprint-raises-6-1m",
+   "why": "Listed through the YC directory, but so is every company in the batch, and no code or launch set it apart.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Halluminate",
+   "result": "early",
+   "outcome": "$30M Series A",
+   "outcomeDate": "2026-10-01",
+   "outcomeUrl": "https://fortune.com/2026/10/01/halluminate-raises-30-million-series-a-oakhc-ft/",
+   "why": "Its Launch HN (70 points, Aug 2025) put it on the radar more than a year early, then nothing new showed up. The real driver was revenue from AI labs, which isn't public.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "SkyPilot",
+   "result": "known",
+   "outcome": "$20M seed led by Lux",
+   "outcomeDate": "2026-07-21",
+   "outcomeUrl": "https://fortune.com/2026/07/21/skypilot-from-databricks-cofounder-raises-20m-to-be-the-switzerland-of-ai-compute/",
+   "why": "A Berkeley open-source project since 2021. Visible for years, so it's not an early find.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Gradium",
+   "result": "known",
+   "outcome": "Seed extended to $100M, Nvidia joins",
+   "outcomeDate": "2026-07-09",
+   "outcomeUrl": "https://techcrunch.com/2026/07/09/paris-based-ai-voice-startup-gradium-raises-100m-seed-backed-by-nvidia/",
+   "why": "Already announced a $70M round in December 2025, so the radar would have marked it as funded.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Bespoke Labs",
+   "result": "miss",
+   "outcome": "$40M seed and Series A",
+   "outcomeDate": "2026-07-06",
+   "outcomeUrl": "https://bespokelabs.ai/blog/bespoke-labs-raises-40m-to-build-environments-that-enable-reliable-agents",
+   "why": "Its models and repos were older than the 120-day window and never big on Hacker News.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Paper",
+   "result": "miss",
+   "outcome": "$34M Series A",
+   "outcomeDate": "2026-07-22",
+   "outcomeUrl": "https://paper.design/blog/series-a",
+   "why": "Driven by revenue after a desktop app launch (company says 25x in a month). Its open-source repo was small and old.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Pangram",
+   "result": "miss",
+   "outcome": "$50M Series A led by a16z",
+   "outcomeDate": "2026-12-03",
+   "outcomeUrl": "https://finance.yahoo.com/technology/ai/articles/pangram-raises-50-million-series-150000099.html",
+   "why": "The buzz was press coverage (The Atlantic, WIRED) and discussion, not a launch or code. The deep dive's mentions-by-month chart would show it; the radar doesn't scan for it.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Infinity",
+   "result": "miss",
+   "outcome": "$15M seed at $100M",
+   "outcomeDate": "2026-07-20",
+   "outcomeUrl": "https://techcrunch.com/2026/07/20/inference-startup-infinity-raises-15m-from-touring-capital-openai-and-athropic-researchers/",
+   "why": "One 62-point Hacker News post, below the thresholds. Founder is ex-Google Brain, but the move wasn't in the departures list.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Unsiloed AI",
+   "result": "miss",
+   "outcome": "$7.5M seed led by Felicis",
+   "outcomeDate": "2026-11-18",
+   "outcomeUrl": "https://techcrunch.com/2026/11/18/felicis-leads-7-5m-bet-on-unsiloed-ai-to-make-enterprise-documents-usable-by-ai-agents/",
+   "why": "Only small traces (a 9-point Show HN, a 32-star repo).",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Dream Labs",
+   "result": "miss",
+   "outcome": "$90M seed",
+   "outcomeDate": "2026-10-19",
+   "outcomeUrl": "https://theaiinsider.tech/2026/10/19/dream-labs-raises-90m-in-seed-funding-to-build-foundation-models-for-any-robot/",
+   "why": "Ex-Nvidia research team. The departure wasn't public until the round.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Embo",
+   "result": "miss",
+   "outcome": "$110M seed led by a16z",
+   "outcomeDate": "2026-11-23",
+   "outcomeUrl": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
+   "why": "Stealth until launch. Team from DeepMind, Meta and Nvidia, reported only at the announcement.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Hone",
+   "result": "miss",
+   "outcome": "$60M seed at $285M",
+   "outcomeDate": "2026-10-08",
+   "outcomeUrl": "https://cryptobriefing.com/hone-ai-agents-60-million-seed/",
+   "why": "No public product or code. Customers came through the founders' network.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "AIR",
+   "result": "miss",
+   "outcome": "$50M across two seeds",
+   "outcomeDate": "2026-09-01",
+   "outcomeUrl": "https://techcrunch.com/2026/09/01/air-raises-50m-to-help-companies-vet-the-skills-and-add-ons-ai-agents-use/",
+   "why": "Enterprise security sold directly to companies, with no open-source or Hacker News footprint.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Bay",
+   "result": "miss",
+   "outcome": "$37M Series A",
+   "outcomeDate": "2026-11-10",
+   "outcomeUrl": "https://www.unite.ai/bay-raises-37m-series-a-to-scale-enterprise-ai-agent-security/",
+   "why": "Came out of stealth with the round.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Causa Prima",
+   "result": "miss",
+   "outcome": "$20M seed led by Base10",
+   "outcomeDate": "2026-10-13",
+   "outcomeUrl": "https://fortune.com/2026/10/13/startup-causa-prima-20-million-billing-disputes-ai-agents/",
+   "why": "Serial founders selling to businesses in Europe, with no public developer footprint.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Catalyst",
+   "result": "miss",
+   "outcome": "Seed led by Sequoia",
+   "outcomeDate": "2026-10-08",
+   "outcomeUrl": "https://sequoiacap.com/article/partnering-with-catalyst-turning-ideas-into-trades",
+   "why": "Consumer fintech app, with no code or package footprint.",
+   "signals": [],
+   "leadDays": null
+  },
+  {
+   "name": "Ghost",
+   "result": "miss",
+   "outcome": "$11M round led by a16z",
+   "outcomeDate": "2026-10-05",
+   "outcomeUrl": "https://siliconangle.com/2026/10/05/ai-agent-hardware-startup-ghost-led-by-its-19-year-old-founder-raises-11m/",
+   "why": "Consumer hardware that came out of stealth with the round.",
+   "signals": [],
+   "leadDays": null
+  }
+ ],
+ "forward": [
+  {
+   "name": "Paradev (was Superset)",
+   "signal": "Launch HN, 108 points (May 22), plus YC Spring 2026. One of only two companies on the June 4 list with two kinds of evidence",
+   "signalUrl": "https://news.ycombinator.com/item?id=48236770",
+   "outcome": "$11.5M seed led by Union Square Ventures; company says hundreds of thousands of developers have used it",
+   "outcomeDate": "2026-10-26",
+   "outcomeUrl": "https://paradev.com/blog/superset-is-now-paradev",
+   "leadDays": 157
+  },
+  {
+   "name": "Conductor",
+   "signal": "Who is hiring post (June 1): $22M Series A, platform for teams of coding agents",
+   "signalUrl": "https://news.ycombinator.com/item?id=48358106",
+   "outcome": "Acquired by Meta",
+   "outcomeDate": "2026-11-04",
+   "outcomeUrl": "https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/",
+   "leadDays": 156
+  },
+  {
+   "name": "Minicor",
+   "signal": "Launch HN, 105 points (May 26), YC Spring 2026",
+   "signalUrl": "https://news.ycombinator.com/item?id=48280729",
+   "outcome": "$3.8M seed led by IA Ventures (date from a news aggregator)",
+   "outcomeDate": "2026-10-14",
+   "outcomeUrl": "https://www.startupresearcher.com/news/minicor-raises-usd3-8-million-seed-round-led-by-ia-ventures",
+   "leadDays": 141
+  },
+  {
+   "name": "Expanse",
+   "signal": "Launch HN, 103 points (June 1), YC Spring 2026",
+   "signalUrl": "https://news.ycombinator.com/item?id=48356312",
+   "outcome": "$5.3M seed led by Crane Venture Partners",
+   "outcomeDate": "2026-09-16",
+   "outcomeUrl": "https://www.techdogs.com/tech-news/globe-newswire/expanse-raises-53-million-to-eliminate-guesswork-from-ai-computing",
+   "leadDays": 107
+  },
+  {
+   "name": "Hypercubic",
+   "signal": "Show HN, 97 points (May 12): agents for mainframes and COBOL",
+   "signalUrl": "https://news.ycombinator.com/item?id=48111143",
+   "outcome": "$5.3M seed led by CIV",
+   "outcomeDate": "2026-08-18",
+   "outcomeUrl": "https://www.hypercubic.ai/insights/hypercubic-raises-usd5-3m-to-build-the-future-of-mainframe-modernization",
+   "leadDays": 98
+  },
+  {
+   "name": "Mind Lab",
+   "signal": "Hugging Face daily paper, 95 upvotes (June 2)",
+   "signalUrl": "https://huggingface.co/papers/2606.02437",
+   "outcome": "Reported about $10M annual revenue two weeks after its first paid product",
+   "outcomeDate": "2026-08-03",
+   "outcomeUrl": "https://kr-asia.com/mind-lab-puts-continual-learning-to-the-test-with-macaron-v1",
+   "leadDays": 62
+  }
+ ],
+ "lessons": [
+  "Strongest on companies developers actually use. It flagged 4 of the 13 startups with a public product or code, but 0 of the 8 that came out of stealth with the round.",
+  "The biggest rounds (Embo $110M, Dream Labs $90M, Hone $60M, AIR $50M) were about who the founders were, not public usage. Catching those needs news of people leaving top labs, so keep the departures list in Settings up to date.",
+  "Agreement between sources was the best tell: of the two June 4 companies with two kinds of evidence, Paradev went on to raise from Union Square Ventures. The other, Rudus, had no round found.",
+  "Herdr's breakout posts were ordinary front-page stories, not Show HN. The Hacker News source now also counts front-page posts about a product that link to its own site or repo.",
+  "YC companies usually raise after Demo Day anyway, and 4 of the 6 forward hits were YC. A YC listing alone counts for little."
+ ],
+ "caveat": "Caveats: the sample is small and both lists came from public searches, so they're not complete. GitHub stars and Hugging Face likes are today's counts, which flatters older signals. Lead times are measured from the first signal the radar's thresholds would have picked up to the public announcement, and a round often closes weeks before it's announced."
+}
