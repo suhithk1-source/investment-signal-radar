@@ -18,7 +18,7 @@
     <div class="statusbar"><span id="status-text">Starting…</span><button id="rescan" class="btn small">Rescan now</button></div>
   </div>
   <nav class="wrap">
-    <a href="#radar">Radar</a><a href="#sources">Sources</a><a href="#dive">Deep dive</a><a href="#people">People</a><a href="#watch">Watchlist <span id="watch-count"></span></a><a href="#breakouts">Breakouts</a><a href="#backtest">Backtest</a><a href="#method">Method</a><a href="#settings">Settings</a>
+    <a href="#radar">Radar</a><a href="#sources">Sources</a><a href="#people">People</a><a href="#watch">Watchlist <span id="watch-count"></span></a><a href="#breakouts">Breakouts</a><a href="#backtest">Backtest</a><a href="#method">Method</a><a href="#settings">Settings</a>
   </nav>
 </header>
 
@@ -52,14 +52,6 @@
   <h1>Sources</h1>
   <p class="lead">The radar reads 15 free public sources. This page asks eleven of them directly every time it loads. The other four run in the daily update, because they don't allow browser requests, and show that day's snapshot. Nothing is copied by hand except the People list, which links every entry to its article. If a source is down or returns nothing, the card says so.</p>
   <div id="sources-list" class="grid2"></div>
-</section>
-
-<!-- DEEP DIVE -->
-<section id="tab-dive" class="tab">
-  <h1>Deep dive</h1>
-  <p class="lead">Type a company name, website, GitHub link, Hugging Face link or npm package. The page pulls second-step data that a quick look would miss: how many stars arrived in the last 7 days (from star timestamps), whether commits are speeding up, where the top contributors used to work, a year of package installs, open roles by type on public job boards, mentions by month, and how old the domain is. Every line links to its source.</p>
-  <form id="dive-form" class="card dive-form"><input id="dive-input" placeholder="e.g. tufalabs.ai, github.com/some-org, @scope/package" aria-label="Company to look up"><button class="btn">Look up</button></form>
-  <div id="dive-out"></div>
 </section>
 
 <!-- PEOPLE -->
@@ -114,8 +106,8 @@
     <h2>Step 4. Track over time</h2>
     <p>Every scan saves a snapshot of each company's score and hard numbers (stars, installs, downloads). From those the page computes velocity (change per day, by least squares) and acceleration (whether the recent half of the history climbs faster than the earlier half). Companies whose installs or score are speeding up get an Accelerating badge. Snapshots build up in your browser on every visit, and the optional daily pipeline saves them for everyone (below).</p>
 
-    <h2>Step 5. Dig deeper on a company</h2>
-    <p>Deep dive goes two or three steps past the surface numbers: star timestamps instead of star totals, commit trend, the past employers of top contributors (a talent-magnet signal), open roles split into engineering, research and go-to-market (sales hiring usually means paying customers), a year of package installs, mentions by month, and domain age.</p>
+    <h2>Step 5. Dig deeper on the top companies</h2>
+    <p>The daily update goes two or three steps past the surface numbers for the top companies: star timestamps instead of star totals, commit trend, the past employers of top contributors (a talent-magnet signal), open roles split into engineering, research and go-to-market (sales hiring usually means paying customers), a year of package installs, mentions by month, and domain age. This deeper data shows up when you open a company's evidence on the Radar.</p>
 
     <h2>Step 6. Check the radar against what actually happened</h2>
     <p>Every day the update records when each company first made the top 100. It also collects the day's big rounds, acquisitions and large funding filings, and checks whether the radar had each company first and how many days earlier. That is the live hit rate on the Breakouts tab. Each breakout is then tracked weekly (open roles, website rank, GitHub stars), so you can see which ones keep growing after the news.</p>

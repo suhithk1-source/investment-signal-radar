@@ -7,7 +7,7 @@
    3. History: every scan is saved as a snapshot, so the site can show velocity (change per day)
       and acceleration (is the change speeding up) for each company's score and usage numbers.
    4. Enrichers: deeper, second-step lookups for one company (star timestamps, where contributors
-      used to work, open roles on job boards, domain age, mention trend). Used by Deep dive and the daily pipeline. */
+      used to work, open roles on job boards, domain age, mention trend). Used by the daily pipeline. */
 (function () {
   "use strict";
   const SR = window.SR;

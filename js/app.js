@@ -23,10 +23,6 @@
     const d = pts.map((p, i) => (i ? "L" : "M") + px(p[0]).toFixed(1) + " " + py(p[1]).toFixed(1)).join(" ");
     return '<svg class="spark ' + (cls || "") + '" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
-  function bars(values, labels) {
-    const max = Math.max(1, ...values.map((v) => v || 0));
-    return '<div class="bars">' + values.map((v, i) => '<div class="bar-col" title="' + esc(labels[i] + ": " + (v == null ? "?" : SR.fmt(v))) + '"><div class="bar" style="height:' + Math.round(((v || 0) / max) * 100) + '%"></div><span>' + esc(labels[i]) + "</span></div>").join("") + "</div>";
-  }
   const link = (u, t) => (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + "</a>" : esc(t));
   function toast(msg) {
     const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -164,7 +160,7 @@
         '<div class="rank">' + (i + 1) + "</div>" +
         '<div class="who"><div class="name">' + esc(e.name) + " " + badges + '</div><div class="desc">' + esc(e.desc).slice(0, 170) + '</div><div class="chips">' + chips + "</div>" + proof + "</div>" +
         '<div class="score"><div class="score-n">' + e.score + (d ? '<span class="delta ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "") + d + "</span>" : "") + '</div><div class="meter"><i style="width:' + e.score + '%"></i></div>' + spark(tr.points, 80, 18) + "</div>" +
-        '<div class="acts"><button class="btn small" data-act="toggle">' + (open ? "Hide" : "Evidence") + '</button><button class="btn small ghost" data-act="dive">Deep dive</button><button class="btn small ghost' + (watched ? " on" : "") + '" data-act="watch">' + (watched ? "Watching" : "Watch") + "</button></div>" +
+        '<div class="acts"><button class="btn small" data-act="toggle">' + (open ? "Hide" : "Evidence") + '</button><button class="btn small ghost' + (watched ? " on" : "") + '" data-act="watch">' + (watched ? "Watching" : "Watch") + "</button></div>" +
       "</div>" + (open ? detailHtml(e) : "") + "</article>";
   }
 
@@ -254,89 +250,17 @@
       return '<div class="card watch" data-id="' + esc(id) + '"><div class="watch-h"><h3>' + esc(x.name) + "</h3><div>" +
         (e ? '<span class="score-n">' + e.score + "</span>" + (x.scoreAtAdd != null ? ' <span class="muted small">(' + (e.score - x.scoreAtAdd >= 0 ? "+" : "") + (e.score - x.scoreAtAdd) + " since added)</span>" : "") : '<span class="muted small">not in this scan</span>') +
         "</div></div>" + spark(tr.points, 220, 36) + (e && e.usage ? '<div class="proof"><span class="proof-k">Proof of use</span> ' + esc(e.usage.metric) + "</div>" : "") +
-        '<textarea placeholder="Notes (stay in this browser)" data-act="note">' + esc(x.note || "") + '</textarea><div class="acts"><button class="btn small ghost" data-act="dive">Deep dive</button><button class="btn small ghost" data-act="unwatch">Remove</button><span class="muted small">Added ' + SR.date(new Date(x.added).toISOString()) + "</span></div></div>";
+        '<textarea placeholder="Notes (stay in this browser)" data-act="note">' + esc(x.note || "") + '</textarea><div class="acts"><button class="btn small ghost" data-act="unwatch">Remove</button><span class="muted small">Added ' + SR.date(new Date(x.added).toISOString()) + "</span></div></div>";
     }).join("");
   }
 
-  // ---------------- deep dive ----------------
-  function parseTarget(s, e) {
-    s = String(s || "").trim();
-    const t = { name: s, gh: "", hf: "", npm: "", domain: "", pypi: "" };
-    if (e) Object.assign(t, { name: e.name, gh: e.gh, hf: e.hf, npm: e.npm, domain: e.domain });
-    let m;
-    if ((m = s.match(/github\.com\/([^/\s?#]+)/i))) { t.gh = m[1]; t.name = m[1]; }
-    else if ((m = s.match(/huggingface\.co\/(?:spaces\/|datasets\/)?([^/\s?#]+)/i))) { t.hf = m[1]; t.name = m[1]; }
-    else if ((m = s.match(/npmjs\.com\/package\/(@?[^\s?#]+)/i))) { t.npm = m[1]; t.name = m[1]; }
-    else if (/^@[\w.-]+\/[\w.-]+$/.test(s)) { t.npm = s; t.name = s.slice(1).split("/")[0]; }
-    else if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(s) || /^https?:\/\//i.test(s)) { t.domain = SR.rootDomain(SR.host(s)); t.name = t.domain.split(".")[0]; }
-    if (!e) {
-      const match = state.ents.find((x) => x.id === "d:" + t.domain || (t.gh && x.gh && x.gh.toLowerCase() === t.gh.toLowerCase()) || SR.slug(x.name) === SR.slug(t.name));
-      if (match) { ["gh", "hf", "npm", "domain"].forEach((k) => { if (!t[k] && match[k]) t[k] = match[k]; }); t.ent = match; }
-    } else t.ent = e;
-    if (!t.gh && /^[A-Za-z0-9-]{2,39}$/.test(t.name.replace(/\s+/g, ""))) t.ghGuess = t.name.replace(/\s+/g, "");
-    if (!t.hf) t.hfGuess = t.gh || t.name.replace(/\s+/g, "");
-    t.pypi = (t.name || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-    return t;
-  }
-
-  async function deepDive(input, ent) {
-    location.hash = "#dive";
-    const t = parseTarget(input, ent);
-    $("#dive-input").value = ent ? ent.name : input;
-    const out = $("#dive-out");
-    if (!t.name) { out.innerHTML = ""; return; }
-    const steps = [
-      ["github", "GitHub: repos, star timestamps, commits, contributor backgrounds"],
-      ["hn", "Hacker News: mentions by month"],
-      ["hf", "Hugging Face: models, datasets, downloads"],
-      ["npm", "npm: a year of installs"],
-      ["pypi", "PyPI: Python installs"],
-      ["jobs", "Job boards: Greenhouse, Ashby, Lever"],
-      ["domain", "Domain age: registry and web archive"]
-    ];
-    out.innerHTML = '<div class="card"><h2>' + esc(t.name) + '</h2><ul class="steps">' + steps.map(([k, l]) => '<li id="step-' + k + '"><span class="pulse"></span> ' + esc(l) + "</li>").join("") + '</ul><div id="dive-card"></div><div id="dive-raw"></div></div>';
-    const x = {};
-    const done = (k, ok, note) => { const li = $("#step-" + k); if (li) li.innerHTML = (ok ? "✓ " : "– ") + esc(steps.find((s) => s[0] === k)[1]) + (note ? ' <span class="muted small">' + esc(note) + "</span>" : ""); };
-    const E = SR.enrich;
-    const jobsSlugs = Array.from(new Set([t.name.toLowerCase().replace(/[^a-z0-9]/g, ""), t.domain && t.domain.split(".")[0], t.gh && t.gh.toLowerCase(), SR.slug(t.name)].filter((s) => s && s.length >= 3)));
-    await Promise.all([
-      (async () => { const login = t.gh || t.ghGuess; if (!login) return done("github", false, "no GitHub account found"); try { x.github = await E.github(login); done("github", true, login); } catch (e) { done("github", false, e.message); } })(),
-      (async () => { try { x.hn = await E.hn(t.name); done("hn", true); } catch (e) { done("hn", false, e.message); } })(),
-      (async () => { try { const r = await E.hf(t.hf || t.hfGuess); if (r.models || r.spaces || r.datasets) { x.hf = r; done("hf", true, r.author); } else done("hf", false, "nothing published under " + (t.hf || t.hfGuess)); } catch (e) { done("hf", false, e.message); } })(),
-      (async () => { try { const pkg = t.npm || (await E.npmFind(t.name)); if (!pkg) return done("npm", false, "no matching package"); x.npm = await E.npm(pkg); done("npm", true, pkg); } catch (e) { done("npm", false, e.message); } })(),
-      (async () => { try { x.pypi = await E.pypi(t.pypi); done("pypi", true, t.pypi + (x.pypi.stats ? "" : ", install counts unavailable")); } catch (e) { done("pypi", false, "no package named " + t.pypi); } })(),
-      (async () => { try { x.jobs = await E.jobs(jobsSlugs); done("jobs", !!x.jobs.total, x.jobs.total ? x.jobs.total + " open roles" : "no public board found"); } catch (e) { done("jobs", false, e.message); } })(),
-      (async () => { if (!t.domain) return done("domain", false, "no website known"); try { x.domain = await E.domain(t.domain); done("domain", !!(x.domain.registered || x.domain.firstSeen), t.domain); } catch (e) { done("domain", false, e.message); } })()
-    ]);
-    const card = SR.evidenceCard(t.ent, x);
-    $("#dive-card").innerHTML = cardHtml(card) + '<div class="acts"><button class="btn" id="copy-memo">Copy as a short memo</button>' + (t.ent ? '<button class="btn ghost" id="dive-watch">Watch</button>' : "") + "</div>";
-    $("#copy-memo").onclick = () => {
-      const lines = [t.name + (t.domain ? " (" + t.domain + ")" : "")];
-      Object.keys(card).forEach((k) => card[k].forEach((l) => lines.push("- " + k + ": " + l.t + (l.u ? " [" + l.u + "]" : ""))));
-      lines.push("Pulled " + new Date().toLocaleDateString() + " from public APIs.");
-      navigator.clipboard.writeText(lines.join("\n")).then(() => toast("Copied"), () => toast("Copy failed; select the text instead"));
-    };
-    if (t.ent && $("#dive-watch")) $("#dive-watch").onclick = () => watchToggle(t.ent);
-    $("#dive-raw").innerHTML = rawHtml(x);
-  }
-
+  // ---------------- evidence cards ----------------
   function cardHtml(card) {
     const order = ["Usage", "Momentum", "Team", "Validation", "Age"];
     const any = order.some((k) => card[k].length);
     if (!any) return '<p class="muted">No public usage, momentum or team data found for this name. Try its GitHub link, website or package name.</p>';
     return '<div class="evcard">' + order.filter((k) => card[k].length).map((k) => '<div class="evcard-sec"><h4>' + k + "</h4><ul>" + card[k].map((l) => "<li>" + link(l.u, l.t) + ' <span class="src-tag">' + esc(l.src) + "</span></li>").join("") + "</ul></div>").join("") + "</div>";
   }
-  function rawHtml(x) {
-    const out = [];
-    if (x.npm && x.npm.months.length) out.push('<div class="card"><h4>npm installs by month (' + link(x.npm.url, x.npm.pkg) + ")</h4>" + bars(x.npm.months.map((m) => m.n), x.npm.months.map((m) => m.label.slice(5))) + "</div>");
-    if (x.hn && x.hn.months) out.push('<div class="card"><h4>Hacker News mentions by month</h4>' + bars(x.hn.months.map((m) => m.n), x.hn.months.map((m) => m.label)) + (x.hn.stories.length ? "<ul>" + x.hn.stories.map((s) => "<li>" + link(s.url, s.title) + ' <span class="muted">' + s.points + " pts, " + SR.date(s.date) + "</span></li>").join("") + "</ul>" : "") + "</div>");
-    if (x.github && x.github.commits) out.push('<div class="card"><h4>Commits per week, last 12 weeks</h4>' + bars(x.github.commits.weekly, x.github.commits.weekly.map((_, i) => String(i - 11 || "now"))) + "</div>");
-    if (x.github && x.github.top.length) out.push('<div class="card"><h4>Top repos</h4><ul>' + x.github.top.map((r) => "<li>" + link(r.url, r.name) + ' <span class="muted">' + SR.fmt(r.stars) + " stars, created " + SR.date(r.created) + "</span> " + esc(r.desc || "") + "</li>").join("") + "</ul></div>");
-    if (x.github && x.github.contributors) out.push('<div class="card"><h4>Top contributors and where they work or worked</h4><ul>' + x.github.contributors.map((c) => "<li>" + link(c.url, c.name || c.login) + ' <span class="muted">' + esc([c.company, c.bio].filter(Boolean).join(" · ").slice(0, 120)) + "</span>" + (c.labs.length || c.alumni.length ? ' <span class="badge corr">' + esc(Array.from(new Set(c.alumni.concat(c.labs))).join(", ")) + "</span>" : "") + "</li>").join("") + "</ul></div>");
-    if (x.jobs && x.jobs.total) out.push('<div class="card"><h4>Open roles (' + x.jobs.total + ")</h4><ul>" + x.jobs.sample.map((j) => "<li>" + link(j.url, j.title) + ' <span class="muted">' + esc(j.loc || "") + "</span></li>").join("") + "</ul></div>");
-    return '<div class="grid2">' + out.join("") + "</div>";
-  }
-
   // ---------------- export / import ----------------
   function download(name, text, type) {
     const a = document.createElement("a");
@@ -403,7 +327,6 @@
       const b = ev.target.closest("[data-act]"); if (!b) return;
       const id = b.closest("[data-id]").dataset.id, e = state.ents.find((x) => x.id === id); if (!e) return;
       if (b.dataset.act === "toggle") { state.open[id] = !state.open[id]; renderRadar(); }
-      if (b.dataset.act === "dive") deepDive(e.name, e);
       if (b.dataset.act === "watch") watchToggle(e);
     };
     $("#highlights").onclick = (ev) => {
@@ -413,7 +336,6 @@
       const row = document.querySelector('.row[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
       if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    $("#dive-form").onsubmit = (ev) => { ev.preventDefault(); deepDive($("#dive-input").value, null); };
     $("#watch-list").addEventListener("input", (ev) => {
       if (ev.target.dataset.act !== "note") return;
       const id = ev.target.closest("[data-id]").dataset.id, w = SR.LS.get("sr_watch", {});
@@ -423,7 +345,6 @@
       const b = ev.target.closest("[data-act]"); if (!b || b.dataset.act === "note") return;
       const id = b.closest("[data-id]").dataset.id, w = SR.LS.get("sr_watch", {}), x = w[id];
       if (b.dataset.act === "unwatch") { delete w[id]; SR.LS.set("sr_watch", w); renderWatch(); renderRadar(); }
-      if (b.dataset.act === "dive") { const e = state.ents.find((q) => q.id === id); deepDive(x.name, e || Object.assign({ id, items: [] }, x)); }
     };
     $("#watch-export").onclick = () => download("signal-radar-watchlist.json", JSON.stringify({ watch: SR.LS.get("sr_watch", {}), history: SR.history() }, null, 1), "application/json");
     $("#watch-import").onchange = (ev) => {
@@ -444,5 +365,5 @@
     scan(false);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  SR.app = { scan, deepDive, rebuild, renderRadar };
+  SR.app = { scan, rebuild, renderRadar };
 })();
